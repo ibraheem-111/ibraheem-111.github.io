@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Pneumatic Arm Control | Case Study</title>
+    <meta name="description" content="Case study: system identification and a delay-compensating MPC for a 20-pouch pneumatic soft arm with a 0.5 s actuation delay, compared against a delay-aware sliding mode controller in MuJoCo.">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="Soft Pneumatic Arm Control | Case Study">
+    <meta property="og:description" content="Tip tracking to a tenth of a millimetre on a soft arm whose actuators respond half a second late: identified model, delay-compensating MPC, 6-path benchmark.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ibraheem-111.github.io/projects/soft-pneumatic-arm.html">
+    <meta property="og:image" content="https://ibraheem-111.github.io/projects/assets/soft-pneumatic-arm/tracking_paths.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Soft Pneumatic Arm Control | Case Study">
+    <meta name="twitter:description" content="Identified model and delay-compensating MPC for a pneumatic soft arm with a 0.5 s delay.">
+    <meta name="twitter:image" content="https://ibraheem-111.github.io/projects/assets/soft-pneumatic-arm/tracking_paths.png">
+    <link rel="canonical" href="https://ibraheem-111.github.io/projects/soft-pneumatic-arm.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <!-- GoatCounter Analytics -->
+    <script data-goatcounter="https://ibraheem-111.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+    <a href="#mainContent" class="skip-to-content">Skip to main content</a>
+    <div class="layout">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="/">~/ibraheem</a>
+            <a href="/">bio</a>
+            <a href="/projects/" aria-current="page">projects</a>
+            <a href="/experience.html">experience</a>
+            <a href="/contact.html">contact</a>
+        </nav>
+
+        <main id="mainContent">
+            <h1>Soft Pneumatic Arm Control</h1>
+            <p class="lead">A soft arm made of 20 air pouches that responds to a command half a second late. I identified a small model of it from the signals the real robot has, and built an MPC that plans across the delay. In simulation it tracks a 7 mm circle to 0.03 mm. Hardware experiments are next.</p>
+
+            <div class="block"><span class="prompt">$</span>cat case-study.md</div>
+
+            <section class="entry">
+                <h2>Summary</h2>
+                <p class="meta">Oct 2026 - Present | RAS 556 project with Nikoletta Biri, Arizona State University | simulator from Prof. Wenlong Zhang's lab</p>
+                <ul class="chips" aria-label="Key results">
+                    <li><b>0.03 mm</b> error on the scored circle (simulation)</li>
+                    <li><b>0.12 mm</b> on the instructor's test, against <b>1.26 mm</b> for the template PID</li>
+                    <li>lower error than the delay-aware SMC on <b>5 of 6</b> paths, tied on the 6th</li>
+                </ul>
+                <p class="desc">The arm hangs from a mount: 4 columns of 5 pouches around a central core. Inflating one column bends the arm away from it. On the lab's calibrated simulator, a pressure command takes 0.5 s to arrive and then rises with a 0.6 s lag. A controller that reacts to the current tip position is always reacting to the past. The professor's PD baseline tracks at about 4 mm.</p>
+            </section>
+
+            <section class="entry" id="watch">
+                <h2>Watch it track</h2>
+                <figure class="figure">
+                    <video controls muted playsinline preload="none" poster="/projects/assets/soft-pneumatic-arm/triangle_poster.jpg" width="1320" height="330">
+                        <source src="/projects/assets/soft-pneumatic-arm/triangle.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Triangle path, 7 mm, 10 s lap, MuJoCo. Left: MPC. Right: delay-aware NDOSMC. Each panel shows the arm and a top-down trace of the tip over the reference (grey).</figcaption>
+                </figure>
+                <figure class="figure">
+                    <img src="/projects/assets/soft-pneumatic-arm/tracking_paths.png" alt="Tip paths of the MPC and the NDOSMC on a triangle, a square and random waypoints, with zoomed insets where the NDOSMC strays furthest." loading="lazy" width="1400" height="926">
+                    <figcaption>Tip paths on three test paths, with a zoom where the SMC strays furthest. The MPC cuts corners less because it sees the reference coming.</figcaption>
+                </figure>
+            </section>
+
+            <section class="entry">
+                <h2>What I built</h2>
+                <ul class="list">
+                    <li><b>A model from real-robot signals only.</b> Per segment: transport delay, then a first-order pressure lag, then a first-order map from pressure to tip motion. Identified from tip position and pressure sensors, the two signals the physical arm has. Held-out error 0.10 to 0.16 mm per axis.</li>
+                    <li><b>A delay-compensating MPC.</b> It predicts the state at the end of the 0.5 s dead time from the commands already sent, then optimises the next second of commands against a preview of the reference. An offset estimator removes steady model error. The quadratic problem is solved in closed form every 10 ms.</li>
+                    <li><b>A fair benchmark.</b> 6 test paths (circles, triangle, square, smooth random path, random waypoints), with weights tuned on a separate circle that is never scored.</li>
+                    <li><b>Ablations.</b> Removing the delay prediction makes the MPC unstable (9.4 to 11.3 mm). The SMC without its delay correction rises to 1.9 to 2.3 mm.</li>
+                </ul>
+                <figure class="figure">
+                    <img src="/projects/assets/soft-pneumatic-arm/model_structure.png" alt="Model structure: command passes through a transport delay and a pneumatic lag to segment pressure, then a pressure-to-tip map and arm mechanics to tip position." loading="lazy" width="1400" height="404">
+                    <figcaption>The identified model: an actuator part (command to pressure) and a tip part (pressure to position), per segment and axis.</figcaption>
+                </figure>
+                <figure class="figure">
+                    <img src="/projects/assets/soft-pneumatic-arm/mpc_diagram.png" alt="MPC block diagram with reference preview, predictor across the dead time, offset estimator, and the applied-command correction fed back." loading="lazy" width="1161" height="304">
+                    <figcaption>The MPC loop. The predictor carries the state across the dead time; the offset estimator absorbs model error.</figcaption>
+                </figure>
+            </section>
+
+            <section class="entry">
+                <h2>Results (simulation)</h2>
+                <p class="desc">RMS tip error after the first settling period, mm, on the lab's calibrated MuJoCo simulator. Lower is better.</p>
+                <div class="table-wrap">
+                    <table class="results">
+                        <thead><tr><th>Path</th><th>MPC</th><th>Delay-aware NDOSMC</th></tr></thead>
+                        <tbody>
+                            <tr><td>Scored circle</td><td><b>0.029</b></td><td>0.050</td></tr>
+                            <tr><td>Held-out circle</td><td>0.905</td><td>0.904</td></tr>
+                            <tr><td>Triangle</td><td><b>0.129</b></td><td>0.196</td></tr>
+                            <tr><td>Square</td><td><b>0.124</b></td><td>0.213</td></tr>
+                            <tr><td>Smooth random path</td><td><b>0.071</b></td><td>0.095</td></tr>
+                            <tr><td>Random waypoints</td><td><b>0.167</b></td><td>0.274</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="desc">On the instructor's own test (the coursework simulator, no delay) the MPC scores 0.12 mm against 1.26 mm for the template PID, and beats it on all 12 test paths.</p>
+            </section>
+
+            <section class="entry">
+                <h2>The arm</h2>
+                <figure class="figure">
+                    <img src="/projects/assets/soft-pneumatic-arm/kinematic_diagram.png" alt="Kinematic structure of the MuJoCo model: 5 levels, each with an axial slide and two bending hinges, and the 4-column pouch layout seen from above." loading="lazy" width="1600" height="1024">
+                    <figcaption>The MuJoCo model: 5 levels, each with a slide and two hinges (15 DoF). Columns S1 to S4 push the tip toward +x, +y, -x, -y.</figcaption>
+                </figure>
+            </section>
+
+            <section class="entry">
+                <h2>Team and status</h2>
+                <ul class="list">
+                    <li>Team of two with Nikoletta Biri. I wrote the identification, the MPC and the benchmark code. Nikoletta developed the sliding-mode controller; the NDOSMC baseline uses her gains.</li>
+                    <li>The simulator and the physical arm are from Prof. Wenlong Zhang's lab at ASU.</li>
+                    <li>All results above are from simulation. Experiments on the physical arm start in December 2026.</li>
+                </ul>
+                <p class="tags">tech: Python, MuJoCo, system identification, MPC, sliding mode control, NumPy</p>
+                <p class="links">
+                    <a href="https://github.com/ibraheem-111/soft-pneumatic-arm-control" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="/projects/">back-to-projects</a>
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div><span class="prompt">$</span>echo "© 2026 Muhammad Ibraheem"</div>
+        </footer>
+    </div>
+</body>
+</html>

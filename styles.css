@@ -399,6 +399,38 @@ footer {
     }
 }
 
+.table-wrap {
+    overflow-x: auto;
+    margin: 8px 0 10px;
+}
+
+.results {
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 100%;
+}
+
+.results th,
+.results td {
+    border-bottom: 1px solid var(--border);
+    padding: 5px 12px 5px 0;
+    text-align: left;
+}
+
+.results th {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.results td:not(:first-child),
+.results th:not(:first-child) {
+    text-align: right;
+}
+
+.results b {
+    color: var(--prompt);
+}
+
 /* ---------- project tiles ---------- */
 
 .filters {

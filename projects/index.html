@@ -90,6 +90,44 @@
                 </div>
             </section>
 
+            <section class="project tile" data-area="control manipulation" aria-labelledby="softarm-title">
+                <a class="tile-media" href="/projects/soft-pneumatic-arm.html" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/softarm.jpg" alt="Soft arm in MuJoCo next to its tip trace on a triangle path" width="240" height="180" loading="lazy">
+                    <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/softarm.mp4"></video>
+                    <span class="tile-status tile-status-sim">simulation, hardware next</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="softarm-title">Soft Pneumatic Arm Control</h2>
+                    <p class="meta">Oct 2026 - Present | RAS 556 project with Nikoletta Biri, ASU</p>
+                    <p class="tile-pitch">A soft arm of 20 air pouches that responds half a second late, tracked to a tenth of a millimetre by an MPC that plans across the delay.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>0.03 mm</b> error on a 7 mm circle</li>
+                        <li><b>0.12 mm</b> vs 1.26 mm for the template PID</li>
+                        <li>beats delay-aware SMC on <b>5 of 6</b> paths</li>
+                    </ul>
+                    <p class="tile-actions"><a href="/projects/soft-pneumatic-arm.html">case-study</a> <a href="/projects/soft-pneumatic-arm.html#watch">demo</a> <a href="https://github.com/ibraheem-111/soft-pneumatic-arm-control" target="_blank" rel="noopener noreferrer">github</a></p>
+                <details class="project-details project-toggle">
+                    <summary>
+                        <span class="toggle-num">02</span>
+                        <span class="toggle-title">full details</span>
+                        <span class="toggle-meta">expand</span>
+                    </summary>
+                    <p class="desc">System identification and a delay-compensating MPC for a 4-column, 20-pouch pneumatic soft arm, on the lab's calibrated MuJoCo simulator with a 0.5 s transport delay and a 0.6 s pressure lag. Results are from simulation; experiments on the physical arm start in December 2026.</p>
+                    <p class="tags">tech: Python, MuJoCo, System Identification, MPC, Sliding Mode Control</p>
+                    <ul class="list">
+                        <li>Identified a delay, lag and tip model per segment using only tip position and pressure sensors, the signals the real arm has.</li>
+                        <li>Built an MPC that predicts across the dead time, previews the reference 1 s ahead and estimates model offset.</li>
+                        <li>Benchmarked it against a delay-aware NDOSMC on 6 paths with weights tuned on a separate circle.</li>
+                        <li>Showed the delay prediction is essential: without it the MPC goes unstable.</li>
+                    </ul>
+                    <p class="links">
+                        <a href="/projects/soft-pneumatic-arm.html">case-study</a>
+                        <a href="https://github.com/ibraheem-111/soft-pneumatic-arm-control" target="_blank" rel="noopener noreferrer">github</a>
+                    </p>
+                </details>
+                </div>
+            </section>
+
             <section class="project tile" data-area="aerial perception" aria-labelledby="cave-title">
                 <a class="tile-media" href="/projects/cave-exploration.html" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/cave.jpg" alt="Simulated drone lighting a cave tunnel in Gazebo" width="240" height="180" loading="lazy">
@@ -108,7 +146,7 @@
                     <p class="tile-actions"><a href="/projects/cave-exploration.html">case-study</a> <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">02</span>
+                        <span class="toggle-num">03</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -146,7 +184,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">03</span>
+                        <span class="toggle-num">04</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -184,7 +222,7 @@
                     <p class="tile-actions"><a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">04</span>
+                        <span class="toggle-num">05</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -225,7 +263,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">05</span>
+                        <span class="toggle-num">06</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -263,7 +301,7 @@
                     <p class="tile-actions"></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">06</span>
+                        <span class="toggle-num">07</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -302,7 +340,7 @@
                     <p class="tile-actions"><a href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW?utm_source=share&utm_medium=member_desktop&rcm=ACoAACSr9K8B1elJvjcX5cQr2xw1U8Rp2z8egsg" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">07</span>
+                        <span class="toggle-num">08</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -339,7 +377,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/Design-and-Control-of-Throat-Swab-Sampling-Robot" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">08</span>
+                        <span class="toggle-num">09</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
