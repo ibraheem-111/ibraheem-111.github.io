@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerial Manipulation for Leaf Sampling | Case Study</title>
+    <meta name="description" content="Case study: a quadrotor with a 3-DoF arm, controlled by a whole-body MPC through unmodified PX4 in simulation, and the bench bring-up of the real F450 with a Cube Black.">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="Aerial Manipulation for Leaf Sampling | Case Study">
+    <meta property="og:description" content="Whole-body MPC and force control for a quadrotor with a 3-DoF arm, run through PX4 SITL and ROS 2, plus hardware bring-up on a Cube Black.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ibraheem-111.github.io/projects/aerial-manipulation.html">
+    <meta property="og:image" content="https://ibraheem-111.github.io/projects/assets/aerial-manipulation/push_poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aerial Manipulation for Leaf Sampling | Case Study">
+    <meta name="twitter:description" content="Quadrotor with a 3-DoF arm: whole-body MPC, force control, PX4 and ROS 2, Cube Black bring-up.">
+    <meta name="twitter:image" content="https://ibraheem-111.github.io/projects/assets/aerial-manipulation/push_poster.jpg">
+    <link rel="canonical" href="https://ibraheem-111.github.io/projects/aerial-manipulation.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <!-- GoatCounter Analytics -->
+    <script data-goatcounter="https://ibraheem-111.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+    <a href="#mainContent" class="skip-to-content">Skip to main content</a>
+    <div class="layout">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="/">~/ibraheem</a>
+            <a href="/">bio</a>
+            <a href="/projects/" aria-current="page">projects</a>
+            <a href="/experience.html">experience</a>
+            <a href="/contact.html">contact</a>
+        </nav>
+
+        <main id="mainContent">
+            <h1>Aerial Manipulation for Leaf Sampling</h1>
+            <p class="lead">A quadrotor with a 3-DoF arm that flies to a plant, reaches out and presses on a surface. The controller is a whole-body MPC that runs through unmodified PX4. The simulation is done; the real drone is in bench bring-up.</p>
+
+            <div class="block"><span class="prompt">$</span>cat case-study.md</div>
+
+            <section class="entry">
+                <h2>Summary</h2>
+                <p class="meta">Oct 2026 - Present | RAS 593 applied project with Prof. Jnaneshwar Das, Arizona State University</p>
+                <p class="desc">The goal is leaf sample return: a drone that reaches a leaf with an arm instead of landing next to the plant. An arm on a small quadrotor pushes the vehicle around every time it moves, and pressing on a leaf adds a contact force the drone has to lean into. I modeled the coupled vehicle and arm, built a controller that plans for both, and connected it to PX4 so the same code can run on the real F450.</p>
+            </section>
+
+            <section class="entry">
+                <h2>What I built (simulation)</h2>
+                <ul class="list">
+                    <li>A MuJoCo 3.3.2 model of a DJI F450 with E310 motors (7.85 N max per rotor) and a ROBOTIS OpenMANIPULATOR-X arm (3 pitch joints). 1.62 kg total.</li>
+                    <li>Hand-derived coupled equations of motion, unit-tested against MuJoCo. Dropping the arm reaction term breaks the match.</li>
+                    <li>A whole-body MPC in CasADi and ACADOS: 19 states, 7 inputs, a 1 s horizon, 50 Hz. Median solve time 2.5 ms.</li>
+                    <li>An admittance force loop with force feedforward and contact hysteresis, so the MPC plans the lean needed to hold a set force.</li>
+                    <li>A MuJoCo bridge behind unmodified PX4 v1.16.2 SITL in lockstep at 250 Hz. The MPC runs as a ROS 2 node and sends PX4 collective thrust and body rates over uXRCE-DDS, the same interface the real drone uses.</li>
+                </ul>
+            </section>
+
+            <section class="entry" id="controller-comparison">
+                <h2>Controller comparison</h2>
+                <p class="desc">Four controllers fly the same task while the arm moves, under realistic conditions: sensor noise, 10 ms delay, +10% mass, 95% thrust, slower motors and gusty wind.</p>
+                <figure class="figure">
+                    <video controls muted playsinline preload="none" poster="/projects/assets/aerial-manipulation/compare_4way_poster.jpg" width="1286" height="966">
+                        <source src="/projects/assets/aerial-manipulation/compare_4way_realistic.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Default PID, tuned PID, gain-scheduled LQR and whole-body MPC, side by side. "Gripper" in the overlay is the end-effector point; the arm has no gripper yet.</figcaption>
+                </figure>
+                <ul class="list">
+                    <li>End-effector RMS error: MPC 7 mm, tuned PID 27 mm, gain-scheduled LQR 30 mm. The default PID crashed in 5 of 5 realistic runs.</li>
+                    <li>Without the arm-coupling terms, the MPC flips on 0.2 to 1 Hz arm motion. With them, the error stays at 0.5 to 3.5 mm.</li>
+                </ul>
+                <figure class="figure">
+                    <img src="/projects/assets/aerial-manipulation/wind_sweep.png" alt="Two plots against mean wind force: end-effector error rises with wind for every controller, and only the MPC keeps flying above 0.75 N." loading="lazy" width="1430" height="505">
+                    <figcaption>Wind sweep. Only the MPC keeps flying above 0.75 N of mean wind. At 3.5 N it crashed in 1 of 2 runs. The drone weighs 15.9 N.</figcaption>
+                </figure>
+            </section>
+
+            <section class="entry">
+                <h2>Touch and push</h2>
+                <p class="desc">The arm touches a vertical board and holds 2 N, then 4 N, then lets go. To push forward, the drone has to tilt into the board, about 14 degrees at 4 N.</p>
+                <figure class="figure">
+                    <video controls muted playsinline preload="none" poster="/projects/assets/aerial-manipulation/push_poster.jpg" width="960" height="540">
+                        <source src="/projects/assets/aerial-manipulation/push_realistic.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Force-aware MPC pressing on a board under realistic conditions. The bar shows contact force against the setpoint.</figcaption>
+                </figure>
+                <ul class="list">
+                    <li>Under realistic conditions the force-aware MPC lost contact 6.6% of the time. Plain MPC lost it 60% of the time.</li>
+                    <li>The first version lost contact 45% of the time. I tested mismatch, wind and noise one at a time. The real cause was the force feedforward chattering on a noisy force signal. Contact hysteresis fixed it.</li>
+                </ul>
+            </section>
+
+            <section class="entry">
+                <h2>Hardware bring-up</h2>
+                <p class="desc">The real drone is an F450 with a Hex Cube Black on the standard carrier, DJI 420 ESCs and DJI 2312 motors. Everything below was done on the bench with props off. It has not flown yet.</p>
+                <figure class="figure">
+                    <img src="/projects/assets/aerial-manipulation/f450_cube_black.jpg" alt="Top plate of the F450 frame. The Cube Black carrier's TELEM1, GPS1, USB and POWER ports show through the cutouts." loading="lazy" width="960" height="745">
+                    <figcaption>The F450 with the Cube Black carrier under the top plate. The TELEM, GPS and POWER ports show through the cutouts.</figcaption>
+                </figure>
+                <ul class="list">
+                    <li>Stock PX4 v1.16.2 ran the Cube Black out of RAM once the SD card mounted. USB input stopped and commands went unacknowledged.</li>
+                    <li>Built a trimmed firmware with 40 unused modules removed (fixed-wing, VTOL, CAN, camera, gimbal and others). Flash went from 2.01 MB to 1.48 MB and static RAM from 29.3 KB to 24.7 KB.</li>
+                    <li>Turned off the logger and mission storage, which have nothing to write to without an SD card. Free heap went from 10,416 B to 23,968 B.</li>
+                    <li>Brought up the uXRCE-DDS link on TELEM2 at 921,600 baud. The agent on the laptop set up all 51 bridged PX4 topics, with 18,896 B of heap left on the flight controller.</li>
+                    <li>Spun the motors from QGroundControl's actuator test, props off.</li>
+                </ul>
+                <figure class="figure">
+                    <img src="/projects/assets/aerial-manipulation/ram_budget.png" alt="Bar chart of free heap on the flight controller: about 3 KB with the SD card in, 10,416 bytes without it, 23,968 bytes with logger and mission storage off, and 18,896 bytes with the DDS link running." loading="lazy" width="1170" height="468">
+                    <figcaption>Free heap at each step, read with PX4's <code>free</code> command. The first bar is approximate.</figcaption>
+                </figure>
+                <figure class="figure">
+                    <img src="/projects/assets/aerial-manipulation/bench_setup.svg" alt="Bench wiring: laptop to the Cube over USB for QGroundControl and over a serial cable to TELEM2 for DDS, a SiK radio on TELEM1, and a 4S battery through a power module and the frame power board to four ESCs." loading="lazy" width="920" height="470">
+                    <figcaption>Bench setup. The power module's cable to POWER1 is still missing, so the Cube runs on USB power for now.</figcaption>
+                </figure>
+            </section>
+
+            <section class="entry">
+                <h2>Status</h2>
+                <ul class="list">
+                    <li>Simulation: done. All results above are from simulation.</li>
+                    <li>Hardware: bench bring-up only. No flight yet. RC, GPS, the companion computer and the arm are not on the drone yet.</li>
+                    <li>Not built yet: the leaf sampling itself and a gripper.</li>
+                </ul>
+                <p class="links">
+                    <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="/projects/">back-to-projects</a>
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div><span class="prompt">$</span>echo "© 2026 Muhammad Ibraheem"</div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="Courier New, Courier, monospace" font-size="13">
+  <title>Bench setup of the F450 with a Cube Black flight controller</title>
+  <desc>Laptop runs QGroundControl over USB and a Micro XRCE-DDS agent over a USB-serial cable to TELEM2. A SiK radio is on TELEM1. A 4S battery feeds a power module and the frame power distribution board, which powers four DJI 420 ESCs driven by PWM from MAIN OUT 1 to 4.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#27343b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#f8f6ee"/>
+  <g fill="#ffffff" stroke="#5f6f78" stroke-width="1.2">
+    <rect x="20" y="40" width="250" height="150" rx="4"/>
+    <rect x="335" y="40" width="250" height="250" rx="4"/>
+    <rect x="650" y="40" width="250" height="70" rx="4"/>
+    <rect x="20" y="330" width="170" height="60" rx="4"/>
+    <rect x="235" y="330" width="170" height="60" rx="4"/>
+    <rect x="450" y="330" width="200" height="60" rx="4"/>
+    <rect x="700" y="330" width="200" height="60" rx="4"/>
+  </g>
+  <g fill="#27343b">
+    <text x="32" y="62" font-weight="bold">Laptop (ROS 2 Jazzy)</text>
+    <text x="32" y="90">QGroundControl</text>
+    <text x="32" y="140">MicroXRCEAgent</text>
+    <text x="32" y="158" fill="#5f6f78">&#8594; /fmu/in, /fmu/out</text>
+    <text x="32" y="176" fill="#5f6f78">51 topics bridged</text>
+
+    <text x="347" y="62" font-weight="bold">Cube Black + carrier</text>
+    <text x="347" y="80" fill="#5f6f78">PX4 v1.16.2, trimmed</text>
+    <text x="347" y="112">USB</text>
+    <text x="347" y="152">TELEM2</text>
+    <text x="347" y="192">TELEM1</text>
+    <text x="347" y="232">POWER1</text>
+    <text x="347" y="272">MAIN OUT 1&#8211;4</text>
+
+    <text x="662" y="68" font-weight="bold">SiK radio (air)</text>
+    <text x="662" y="90" fill="#5f6f78">915 MHz, ground unit to QGC</text>
+
+    <text x="32" y="356" font-weight="bold">4S LiPo</text>
+    <text x="32" y="376" fill="#5f6f78">14.8 V, XT60</text>
+    <text x="247" y="356" font-weight="bold">Power module</text>
+    <text x="247" y="376" fill="#5f6f78">V and I sense</text>
+    <text x="462" y="356" font-weight="bold">F450 frame PDB</text>
+    <text x="462" y="376" fill="#5f6f78">battery bus</text>
+    <text x="712" y="356" font-weight="bold">4 x DJI 420 ESC</text>
+    <text x="712" y="376" fill="#5f6f78">4 x DJI 2312 motor</text>
+
+    <text x="20" y="25" font-weight="bold">Bench bring-up, props off</text>
+    <text x="20" y="440" fill="#5f6f78">thick red: battery current</text><text x="290" y="440" fill="#5f6f78">thin: data</text><text x="440" y="440" fill="#5f6f78">dashed: cable not fitted yet</text>
+  </g>
+  <g stroke="#27343b" stroke-width="1.4" fill="none">
+    <path d="M270 86 H335" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="276" y="80" stroke="none" fill="#5f6f78" font-size="11">MAVLink</text>
+    <path d="M270 136 H300 V148 H335" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="276" y="166" stroke="none" fill="#5f6f78" font-size="11">serial</text>
+    <text x="276" y="180" stroke="none" fill="#5f6f78" font-size="11">921,600</text>
+    <path d="M585 188 H615 V75 H650" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="592" y="182" stroke="none" fill="#5f6f78" font-size="11">MAVLink</text>
+    <path d="M585 268 H800 V330" marker-end="url(#a)"/>
+    <text x="640" y="262" stroke="none" fill="#5f6f78" font-size="11">PWM</text>
+    <path d="M320 330 V250 H335" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <text x="250" y="300" stroke="none" fill="#5f6f78" font-size="11">5 V + sense</text>
+  </g>
+  <g stroke="#a3322b" stroke-width="4" fill="none">
+    <path d="M190 360 H235"/>
+    <path d="M405 360 H450"/>
+    <path d="M650 360 H700"/>
+  </g>
+</svg>

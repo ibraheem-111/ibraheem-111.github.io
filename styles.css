@@ -290,7 +290,8 @@ h3 {
     margin: 14px 0;
 }
 
-.figure img {
+.figure img,
+.figure video {
     display: block;
     max-width: 100%;
     height: auto;
