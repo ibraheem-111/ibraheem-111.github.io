@@ -36,17 +36,41 @@
 
         <main id="mainContent">
             <h1>Projects</h1>
-            <p class="lead">Overview of my academic and personal projects.</p>
+            <p class="lead">Robots I have built and controlled, newest first. Hover a tile (or scroll on a phone) to see it move.</p>
 
             <div class="block"><span class="prompt">$</span>ls ./projects --sort=time</div>
 
-            <section class="project" aria-labelledby="uam-title">
-                <h2 id="uam-title"><img class="project-thumb" src="/projects/assets/thumbs/uam.jpg" alt="MPC-controlled quadrotor with arm in MuJoCo" width="80" height="60" loading="lazy">Aerial Manipulation for Leaf Sampling</h2>
-                <p class="meta">Oct 2026 - Present | RAS 593 applied project, Prof. Jnaneshwar Das, ASU</p>
+            <fieldset class="filters">
+                <legend>filter --area</legend>
+                <input type="radio" name="area" id="f-all" checked><label for="f-all">all</label>
+                <input type="radio" name="area" id="f-aerial"><label for="f-aerial">aerial</label>
+                <input type="radio" name="area" id="f-manipulation"><label for="f-manipulation">manipulation</label>
+                <input type="radio" name="area" id="f-control"><label for="f-control">control</label>
+                <input type="radio" name="area" id="f-learning"><label for="f-learning">learning</label>
+                <input type="radio" name="area" id="f-perception"><label for="f-perception">perception</label>
+                <input type="radio" name="area" id="f-hw"><label for="f-hw">real hardware</label>
+            </fieldset>
+
+            <section class="project tile" data-area="aerial manipulation control" aria-labelledby="uam-title">
+                <a class="tile-media" href="/projects/aerial-manipulation.html" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/uam.jpg" alt="MPC-controlled quadrotor with arm in MuJoCo" width="240" height="180" loading="lazy">
+                    <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/uam.mp4"></video>
+                    <span class="tile-status tile-status-sim">simulation + bench bring-up</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="uam-title">Aerial Manipulation for Leaf Sampling</h2>
+                    <p class="meta">Oct 2026 - Present | RAS 593 applied project, Prof. Jnaneshwar Das, ASU</p>
+                    <p class="tile-pitch">A drone with a 3-DoF arm that reaches and touches targets, flown by one whole-body MPC.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>7 mm</b> end-effector error (tuned PID: 27 mm)</li>
+                        <li><b>50 Hz</b> MPC, 2.5 ms median solve</li>
+                        <li><b>2 to 4 N</b> held on contact</li>
+                    </ul>
+                    <p class="tile-actions"><a href="/projects/aerial-manipulation.html">case-study</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a> <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">01</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">A quadrotor with a 3-DoF arm, controlled by a whole-body MPC in MuJoCo and through unmodified PX4. Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</p>
@@ -63,15 +87,29 @@
                         <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="cave-title">
-                <h2 id="cave-title"><img class="project-thumb" src="/projects/assets/thumbs/cave.jpg" alt="Simulated drone lighting a cave tunnel in Gazebo" width="80" height="60" loading="lazy">Autonomous Cave Exploration Drone (GNSS-Denied)</h2>
-                <p class="meta">Apr 2026 - May 2026 | Arizona State University</p>
+            <section class="project tile" data-area="aerial perception" aria-labelledby="cave-title">
+                <a class="tile-media" href="/projects/cave-exploration.html" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/cave.jpg" alt="Simulated drone lighting a cave tunnel in Gazebo" width="240" height="180" loading="lazy">
+                    <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/cave.mp4"></video>
+                    <span class="tile-status tile-status-sim">simulation</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="cave-title">Autonomous Cave Exploration Drone (GNSS-Denied)</h2>
+                    <p class="meta">Apr 2026 - May 2026 | Arizona State University</p>
+                    <p class="tile-pitch">A drone that maps an unknown cave on its own, with no GPS, and flies home.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li>GNSS-denied <b>EKF2</b> with visual odometry</li>
+                        <li><b>RTAB-Map</b> RGB-D SLAM</li>
+                        <li><b>frontier</b> exploration + lidar avoidance</li>
+                    </ul>
+                    <p class="tile-actions"><a href="/projects/cave-exploration.html">case-study</a> <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">02</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Frontier-based autonomous mapping of a GNSS-denied cave with a PX4/Gazebo quadrotor. Replaced GPS with external-vision EKF2 fusion, bridging RTAB-Map RGB-D odometry into PX4 and adding reactive lidar avoidance and a return-home behavior.</p>
@@ -88,15 +126,28 @@
                         <span class="disabled">demo (todo)</span>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="quadruped-title">
-                <h2 id="quadruped-title"><img class="project-thumb" src="/projects/assets/thumbs/quadruped.jpg" alt="Quadruped with spine in Isaac Sim" width="80" height="60" loading="lazy">Quadruped RL with 2-DoF Spine</h2>
-                <p class="meta">Feb 2026 - Present | Personal month-long challenge | Tempe, AZ</p>
+            <section class="project tile" data-area="learning legged" aria-labelledby="quadruped-title">
+                <a class="tile-media" href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/quadruped.jpg" alt="Quadruped with spine in Isaac Sim" width="240" height="180" loading="lazy">
+                    <span class="tile-status tile-status-sim">simulation</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="quadruped-title">Quadruped RL with 2-DoF Spine</h2>
+                    <p class="meta">Feb 2026 - Present | Personal month-long challenge | Tempe, AZ</p>
+                    <p class="tile-pitch">A Unitree Go2 with an added 2-joint spine, trained with RL to turn tight hallway corners.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>2-DoF spine</b> added to Go2</li>
+                        <li><b>RL</b> policy in Isaac Sim</li>
+                        <li>IMU + joint + goal-pose observations</li>
+                    </ul>
+                    <p class="tile-actions"><a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">03</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Modified a Unitree Go2 with a 2-joint spine and trained an RL policy for tight-corner navigation in narrow hallways. Designed observation/action spaces using IMU, joint states, and relative obstacle-goal pose. Training done in Isaac Sim with iterative dynamics constraints.</p>
@@ -112,15 +163,29 @@
                         <span class="disabled">demo (todo)</span>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="nonlinear-title">
-                <h2 id="nonlinear-title"><img class="project-thumb" src="/projects/assets/thumbs/nonlinear.jpg" alt="Human and robot trajectories toward their goals" width="80" height="60" loading="lazy">Nonlinear Peer-Aware Cost Estimation</h2>
-                <p class="meta">Aug 2025 - Ongoing | GHOST Lab, ASU</p>
+            <section class="project tile" data-area="control mobile hw" aria-labelledby="nonlinear-title">
+                <a class="tile-media" href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/nonlinear.jpg" alt="Human and robot trajectories toward their goals" width="240" height="180" loading="lazy">
+                    <span class="tile-status tile-status-hw">hardware</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="nonlinear-title">Nonlinear Peer-Aware Cost Estimation</h2>
+                    <p class="meta">Aug 2025 - Ongoing | GHOST Lab, ASU</p>
+                    <p class="tile-pitch">A mobile robot that infers a human's intent and plans around them in real time.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>MPC</b> on a nonlinear peer-aware cost</li>
+                        <li><b>EKF</b> on motion capture</li>
+                        <li><b>Bayesian</b> intent inference</li>
+                        <li>IJRR submission in progress</li>
+                    </ul>
+                    <p class="tile-actions"><a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">04</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Mobile robot navigation using a nonlinear cost function with motion-capture calibration, EKF filtering, and model predictive control.</p>
@@ -140,15 +205,28 @@
                         <span class="disabled">demo (todo)</span>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="nlpp-title">
-                <h2 id="nlpp-title"><img class="project-thumb" src="/projects/assets/thumbs/nlpp.jpg" alt="Coloured blocks on the work table" width="80" height="60" loading="lazy">Natural Language Controlled Pick and Place Robot</h2>
-                <p class="meta">Nov 2025 - Dec 2025 | Arizona State University</p>
+            <section class="project tile" data-area="manipulation perception hw" aria-labelledby="nlpp-title">
+                <a class="tile-media" href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/nlpp.jpg" alt="Coloured blocks on the work table" width="240" height="180" loading="lazy">
+                    <span class="tile-status tile-status-hw">hardware</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="nlpp-title">Natural Language Controlled Pick and Place Robot</h2>
+                    <p class="meta">Nov 2025 - Dec 2025 | Arizona State University</p>
+                    <p class="tile-pitch">An arm that turns typed instructions into pick-and-place moves on coloured blocks of different sizes.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>language</b> to pick/place actions</li>
+                        <li><b>stereo</b> size, colour and depth</li>
+                        <li>retry + verification loop</li>
+                    </ul>
+                    <p class="tile-actions"><a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">05</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Built a robot system that maps user language commands into pick/place actions using ROS2 orchestration and 3D perception.</p>
@@ -165,15 +243,28 @@
                         <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="lqr-title">
-                <h2 id="lqr-title"><img class="project-thumb" src="/projects/assets/thumbs/lqr.jpg" alt="Cart-pole response under earthquake disturbance" width="80" height="60" loading="lazy">LQR Control for Motor Position Control</h2>
-                <p class="meta">Nov 2025 - Nov 2025 | Arizona State University | Tempe, AZ</p>
+            <section class="project tile" data-area="control hw" aria-labelledby="lqr-title">
+                <div class="tile-media">
+                    <img src="/projects/assets/thumbs/lqr.jpg" alt="Cart-pole response under earthquake disturbance" width="240" height="180" loading="lazy">
+                    <span class="tile-status tile-status-hw">hardware + simulation</span>
+                </div>
+                <div class="tile-body">
+                    <h2 id="lqr-title">LQR Control for Motor Position Control</h2>
+                    <p class="meta">Nov 2025 - Nov 2025 | Arizona State University | Tempe, AZ</p>
+                    <p class="tile-pitch">LQR from Simulink to an Arduino motor, then a cart-pole kept upright through simulated earthquakes.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>LQR</b> ported to Arduino</li>
+                        <li><b>IIR</b> filtering of encoder noise</li>
+                        <li>cart-pole under <b>stochastic</b> disturbance</li>
+                    </ul>
+                    <p class="tile-actions"></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">06</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Built and evaluated LQR-based controllers for motor position control and disturbance-robust cart-pole stabilization.</p>
@@ -190,15 +281,29 @@
                         <span class="disabled">demo (todo)</span>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="maze-title">
-                <h2 id="maze-title"><img class="project-thumb" src="/projects/assets/thumbs/maze.jpg" alt="Robot arm tracing the maze solution" width="80" height="60" loading="lazy">Maze Solving Robot</h2>
-                <p class="meta">Sep 2025 - Oct 2025 | Arizona State University</p>
+            <section class="project tile" data-area="manipulation perception hw" aria-labelledby="maze-title">
+                <a class="tile-media" href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/maze.jpg" alt="Robot arm tracing the maze solution" width="240" height="180" loading="lazy">
+                    <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/maze.mp4"></video>
+                    <span class="tile-status tile-status-hw">hardware</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="maze-title">Maze Solving Robot</h2>
+                    <p class="meta">Sep 2025 - Oct 2025 | Arizona State University</p>
+                    <p class="tile-pitch">A 4-DoF arm that sees a paper maze, solves it and traces the solution path.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>OpenCLIP</b> VLM triggers the run</li>
+                        <li><b>YOLO</b> + OpenCV maze extraction</li>
+                        <li><b>A*</b> path planning</li>
+                    </ul>
+                    <p class="tile-actions"><a href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW?utm_source=share&utm_medium=member_desktop&rcm=ACoAACSr9K8B1elJvjcX5cQr2xw1U8Rp2z8egsg" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">07</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Vision-based maze solving with VLM supervision and A* search for pathfinding.</p>
@@ -214,15 +319,28 @@
                         <a href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW?utm_source=share&utm_medium=member_desktop&rcm=ACoAACSr9K8B1elJvjcX5cQr2xw1U8Rp2z8egsg" target="_blank" rel="noopener noreferrer">demo</a>
                     </p>
                 </details>
+                </div>
             </section>
 
-            <section class="project" aria-labelledby="swab-title">
-                <h2 id="swab-title"><img class="project-thumb" src="/projects/assets/thumbs/swab.jpg" alt="CAD model of the swab positioning platform" width="80" height="60" loading="lazy">Design and Control of Throat Swab Sampling Robot</h2>
-                <p class="meta">Jul 2021 - May 2022 | Capstone Project</p>
+            <section class="project tile" data-area="manipulation design hw" aria-labelledby="swab-title">
+                <a class="tile-media" href="https://github.com/ibraheem-111/Design-and-Control-of-Throat-Swab-Sampling-Robot" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/swab.jpg" alt="CAD model of the swab positioning platform" width="240" height="180" loading="lazy">
+                    <span class="tile-status tile-status-hw">hardware</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="swab-title">Design and Control of Throat Swab Sampling Robot</h2>
+                    <p class="meta">Jul 2021 - May 2022 | Capstone Project</p>
+                    <p class="tile-pitch">A 6-DoF robot designed and built to take throat swabs, from CAD to networked control.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>3rd</b> of 25 teams</li>
+                        <li><b>6-DoF</b> robot, CAD to control</li>
+                        <li>SolidWorks + MSC Adams + ROS</li>
+                    </ul>
+                    <p class="tile-actions"><a href="https://github.com/ibraheem-111/Design-and-Control-of-Throat-Swab-Sampling-Robot" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">08</span>
-                        <span class="toggle-title">show project details</span>
+                        <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">6-DOF robotic system from CAD and dynamic analysis to inverse kinematics and ROS-based network control. Placed 3rd out of 25 teams.</p>
@@ -239,6 +357,7 @@
                         <span class="disabled">demo (todo)</span>
                     </p>
                 </details>
+                </div>
             </section>
         </main>
 
@@ -246,5 +365,27 @@
             <div><span class="prompt">$</span>echo "© 2026 Muhammad Ibraheem"</div>
         </footer>
     </div>
+    <script>
+    (function () {
+        var vids = document.querySelectorAll('.tile-preview');
+        if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function play(v) { if (!v.src) v.src = v.dataset.src; v.play().then(function () { v.parentNode.classList.add('is-playing'); }).catch(function () {}); }
+        function stop(v) { v.pause(); v.parentNode.classList.remove('is-playing'); }
+        if (matchMedia('(hover: hover)').matches) {
+            vids.forEach(function (v) {
+                var tile = v.closest('.tile');
+                tile.addEventListener('mouseenter', function () { play(v); });
+                tile.addEventListener('mouseleave', function () { stop(v); });
+                tile.addEventListener('focusin', function () { play(v); });
+                tile.addEventListener('focusout', function () { stop(v); });
+            });
+        } else if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { e.isIntersecting ? play(e.target) : stop(e.target); });
+            }, { threshold: 0.75 });
+            vids.forEach(function (v) { io.observe(v); });
+        }
+    })();
+    </script>
 </body>
 </html>
