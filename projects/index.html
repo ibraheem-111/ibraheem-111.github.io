@@ -49,10 +49,10 @@
                         <span class="toggle-title">show project details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
-                    <p class="desc">A quadrotor with a 3-DoF arm, controlled by a whole-body MPC that runs through unmodified PX4. Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</p>
+                    <p class="desc">A quadrotor with a 3-DoF arm, controlled by a whole-body MPC in MuJoCo and through unmodified PX4. Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</p>
                     <p class="tags">tech: MuJoCo, CasADi, ACADOS, MPC, PX4, ROS 2, uXRCE-DDS, Python</p>
                     <ul class="list">
-                        <li>Whole-body MPC at 50 Hz with a 2.5 ms median solve, sending thrust and body rates to PX4 over ROS 2.</li>
+                        <li>Whole-body MPC at 50 Hz with a 2.5 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
                         <li>End-effector error of 7 mm under realistic conditions, against 27 mm for a tuned PID.</li>
                         <li>Force-aware contact control holding 2 to 4 N on a board, losing contact 6.6% of the time against 60%.</li>
                         <li>Trimmed PX4 firmware to fit the Cube Black's RAM and brought up the DDS link to ROS 2 on the bench.</li>
