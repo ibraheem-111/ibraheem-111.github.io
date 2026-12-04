@@ -1,172 +1,135 @@
 # Agent Guide (Repository Map)
 
-This repo is a **single-page GitHub Pages** portfolio site deployed at:
+Personal portfolio of Muhammad Ibraheem, served by GitHub Pages from `main`:
 
 - https://ibraheem-111.github.io
 
-There is **no build step** (plain HTML/CSS/JS). Changes merged to the default branch are served by GitHub Pages.
+Plain HTML and one CSS file. **No build step and no site JavaScript.** The only script on
+each page is the GoatCounter analytics tag. Pushing to `main` deploys.
 
 ---
 
-## Directory layout
+## Layout
 
-Top-level files (everything lives at the repo root):
-
-- `index.html` — the entire site markup (single-page, section-based)
-- `styles.css` — all styling (CSS variables + responsive rules)
-- `script.js` — small UI behaviors (sidebar, scrolling, section reveal)
-- `README.md` — short human-facing overview
-- `ibraheem.jpg` — profile image referenced by `index.html` and social meta tags
-- `ibraheem_12142025_robotics_and_ai.pdf` — resume download target
-- `favicon.svg` — favicon
-- `.git/` — git metadata
-
----
-
-## How the site is structured
-
-### It’s a single-page app (but not a framework)
-The site is one HTML document with multiple `<section>` blocks. Navigation uses anchor links (e.g. `#about`).
-
-**Important invariant:** every sidebar link `href="#..."` must match a `<section id="...">`.
-
-### Sections (by id)
-Current main sections in `index.html`:
-
-- `about`
-- `academic`
-- `experience`
-- `projects`
-- `interests`
-- `contact`
-
-The sidebar navigation is in the `<aside id="sidebar">` block and links to these section IDs.
+```
+index.html                 Bio (home): profile, education, technical focus, 2 newest projects
+experience.html            Work and research experience
+contact.html               Email, GitHub, LinkedIn
+styles.css                 All styling for every page (light + dark mode)
+favicon.svg
+ibraheem-coit-tower.jpeg   Profile photo; also og:image / twitter:image on most pages
+robots.txt, sitemap.xml    SEO
+.nojekyll                  Serve files as-is (no Jekyll)
+projects/
+  index.html               All projects, newest first, one card each
+  <slug>.html              Case studies (aerial-manipulation, cave-exploration,
+                           nl-pick-and-place, nonlinear-peer-aware-cost-estimation,
+                           quadruped-rl-2dof-spine)
+  assets/<slug>/           Figures, videos and posters for that case study
+  assets/thumbs/<id>.jpg   240x180 thumbnail per project card
+```
 
 ---
 
-## Key files (what to edit)
+## Page structure
 
-### `index.html`
-Contains:
+Every page is a multi-page site, not a single-page app. Each page has the same shell:
 
-- SEO and social meta tags (Open Graph + Twitter)
-- Sidebar navigation markup
-- The main content sections
-- Footer
-- Includes:
-  - `styles.css`
-  - Font Awesome CSS from a CDN
-  - `script.js`
+- `<a class="skip-to-content" href="#mainContent">`
+- `<div class="layout">` wrapping a `<nav class="top-nav">` with links
+  `~/ibraheem`, `bio`, `projects`, `experience`, `contact`. The current page's link carries
+  `aria-current="page"`.
+- `<main id="mainContent">` holding `<section class="entry">` blocks
+- `<footer>` with the `$ echo "© ..."` line
 
-Assets referenced from HTML:
+All internal links and asset paths are **root-relative** (`/styles.css`, `/projects/...`).
 
-- Profile image: `ibraheem.jpg`
-- Resume: `ibraheem_12142025_robotics_and_ai.pdf`
-- OpenGraph image: points to `https://ibraheem-111.github.io/ibraheem.jpg`
+### Terminal styling conventions
 
-If you rename assets, you must update all references in `index.html`.
+- `<div class="block"><span class="prompt">$</span>command</div>` renders a shell line.
+  CSS adds the `ibraheem@website:~` prefix and a blinking caret.
+- Expandable cards are `<details class="project-details project-toggle">` with a
+  `<summary>` holding `.toggle-num`, `.toggle-title` and `.toggle-meta`.
+- Links rows: `<p class="links">`. Unfinished links are `<span class="disabled">github (todo)</span>`.
+- Figures: `<figure class="figure">` with `<img>` or `<video poster=...>` and a `<figcaption>`.
 
-### `styles.css`
-A single stylesheet with:
+### Projects page (`projects/index.html`)
 
-- CSS variables in `:root` (primary/secondary/text/background)
-- Layout for:
-  - sidebar (collapsed vs expanded)
-  - main content margin shifts based on sidebar state
-  - section layouts (grid/flex)
-- Responsive rules (mobile sidebar toggle / overlay)
+Each project is `<section class="project" aria-labelledby="<id>-title">` with
+`<h2 id="<id>-title"><img class="project-thumb" src="/projects/assets/thumbs/<id>.jpg" ...>Title</h2>`,
+a `.meta` line, and a `project-toggle` card. Ids: `uam`, `cave`, `quadruped`, `nonlinear`,
+`nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
 
-If you change sidebar widths, also verify:
+### Home page projects block
 
-- `.main-content { margin-left: ... }`
-- `.sidebar-toggle-desktop { left: ... }`
-- `.sidebar.collapsed ~ .main-content` and related sibling selectors
-
-### `script.js`
-Behavior is intentionally lightweight:
-
-- Desktop sidebar collapse toggle
-  - Persists to `localStorage` under key: `sidebarCollapsed`
-- Mobile sidebar open/close
-  - Uses overlay, locks body scrolling while open
-  - Escape key closes menu
-- Smooth scrolling for `a[href^="#"]`
-- Active sidebar link updates on scroll
-- Section reveal animation using `IntersectionObserver`
-
-If you add/remove sections, ensure `updateActiveLink()` continues to reflect the section IDs.
+`index.html` shows `ls ./projects/ --sort=time | head -2`: the **two newest** projects,
+reusing text already on `projects/index.html`. Update it when a newer project is added.
 
 ---
 
-## Local development / preview
+## Styling (`styles.css`)
 
-No dependencies required.
-
-Option A (simplest):
-- Open `index.html` directly in your browser.
-
-Option B (recommended to mimic GitHub Pages paths/caching):
-- Run a local static server from the repo root, e.g.:
-  - `python3 -m http.server 8000`
-  - then open `http://localhost:8000`
-
-Quick manual checks after edits:
-
-- Sidebar anchors scroll to the right section
-- Mobile menu opens/closes and overlay works
-- No console errors
-- Resume download link works
-- Image and favicon load
+- Theme colours are CSS variables on `:root`: `--bg`, `--panel`, `--text`, `--muted`,
+  `--link`, `--border`, `--heading`, `--prompt`, `--host`, `--command`, `--faint`,
+  `--figure-bg`. **Do not hard-code colours in rules**; add or reuse a variable.
+- Dark mode is `@media (prefers-color-scheme: dark)` redefining the same variables for a
+  terminal look (near-black background, green prompt, blue host, amber links). There is no
+  manual toggle.
+- Figures and thumbnails sit on `--figure-bg`, which stays light in dark mode so plots stay
+  readable. Never invert images.
+- Text colours meet WCAG AA in both modes. Re-check contrast if you change a colour.
+- One breakpoint: `@media (max-width: 768px)`. Also `prefers-reduced-motion` stops the caret.
+- Font: `"Courier New", Courier, monospace`. No web fonts or icon CDNs.
 
 ---
 
-## Deployment model (GitHub Pages)
+## Content rules
 
-This repository is designed to be hosted directly by GitHub Pages.
+From Ibraheem's writing rules (`~/ibraheem_resume/CLAUDE.md`):
 
-Operational assumptions:
-
-- `index.html` lives at the repo root
-- asset files are referenced by relative paths (or absolute site URLs in meta tags)
-
-After changes land on the publishing branch, GitHub Pages serves the updated static content.
+- Plain declarative voice. **No em-dashes.**
+- Only verified claims. Numbers must come from the project's own results.
+- Never blur simulation and hardware. Say which results are simulation.
+- Do not publish new aerial-manipulation results or plots without Ibraheem's approval.
 
 ---
 
-## Common edit tasks
+## Common tasks
 
-### Update resume PDF
-1. Replace the PDF file (keeping the same name), OR
-2. Upload a new PDF and update the `href` in the resume download link in `index.html`.
+### Add a project
+1. Add a 240x180 JPEG thumbnail at `projects/assets/thumbs/<id>.jpg` (real project image,
+   center-cropped).
+2. Add a `<section class="project">` at the top of `projects/index.html` and renumber cards.
+3. Optional case study: `projects/<slug>.html` copied from an existing one, assets in
+   `projects/assets/<slug>/`, set `og:image`/`twitter:image`, and add it to `sitemap.xml`.
+4. Update the two-project block on `index.html`.
 
-### Update profile image
-1. Replace `ibraheem.jpg` (same name), OR
-2. Upload a new image and update:
-   - the `<img src="...">` in the About section
-   - `og:image` and `twitter:image` meta tags (if they should change)
+### Add a page
+Copy the shell from an existing page, add a `top-nav` link on **every** page, add it to
+`sitemap.xml`.
 
-### Add a new section
-1. Add a `<section id="new-section"> ... </section>` in `index.html`
-2. Add a matching sidebar link: `<a href="#new-section" class="sidebar-link">...` 
-3. Add styling in `styles.css` only if necessary
-4. Verify `updateActiveLink()` highlights the new link while scrolling
-
----
-
-## Guardrails (avoid breaking UX)
-
-- Keep section IDs stable (anchors + active-link logic depend on them).
-- Don’t remove elements referenced by JS IDs:
-  - `sidebar`, `sidebarToggle`, `sidebarToggleMobile`, `sidebarOverlay`, `mainContent`
-- If you change class names used by JS (e.g. `sidebar-link`), update selectors in `script.js`.
-- Prefer minimal JS; this repo is intentionally framework-free.
+### Replace the profile photo
+Replace `ibraheem-coit-tower.jpeg` or update its `<img>` in `index.html` and the
+`og:image`/`twitter:image` tags on every page that uses it.
 
 ---
 
-## Notes for AI agents
+## Checking changes
 
-When making changes:
+- Local preview: `python3 -m http.server 8000` from the repo root, open `http://localhost:8000`.
+- Check light and dark mode, at desktop width and at 375 px: no horizontal scroll, no console
+  errors, every asset returns HTTP 200.
 
-- Make small, reviewable edits.
-- Avoid unrelated reformatting of `index.html` (large diffs are hard to review).
-- Validate on both desktop and mobile viewport widths (≤768 triggers mobile behavior).
+## Deploying
+
+1. Commit to `main`.
+2. `gh auth switch --user ibraheem-111` (the active gh account can flip on this machine).
+3. `git push origin main`
+4. Wait until `gh api repos/ibraheem-111/ibraheem-111.github.io/pages/builds/latest` shows
+   `built` for your commit, then check the live pages.
+
+## Guardrails
+
+- Keep project ids, case-study filenames and `#controller-comparison` stable; other pages link to them.
+- Make small, reviewable edits. Avoid reformatting whole HTML files.
+- Don't add frameworks, build tooling or site JavaScript without being asked.
