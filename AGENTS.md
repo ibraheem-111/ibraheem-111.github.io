@@ -22,7 +22,8 @@ robots.txt, sitemap.xml    SEO
 .nojekyll                  Serve files as-is (no Jekyll)
 projects/
   index.html               All projects, newest first, one card each
-  <slug>.html              Case studies (aerial-manipulation, cave-exploration,
+  <slug>.html              Case studies (aerial-manipulation, soft-pneumatic-arm,
+                           ai-for-industry-challenge, cave-exploration,
                            nl-pick-and-place, nonlinear-peer-aware-cost-estimation,
                            quadruped-rl-2dof-spine)
   assets/<slug>/           Figures, videos and posters for that case study
@@ -57,8 +58,8 @@ All internal links and asset paths are **root-relative** (`/styles.css`, `/proje
 
 Each project is `<section class="project" aria-labelledby="<id>-title">` with
 `<h2 id="<id>-title"><img class="project-thumb" src="/projects/assets/thumbs/<id>.jpg" ...>Title</h2>`,
-a `.meta` line, and a `project-toggle` card. Ids: `uam`, `cave`, `quadruped`, `nonlinear`,
-`nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
+a `.meta` line, and a `project-toggle` card. Ids: `uam`, `softarm`, `aic`, `cave`, `quadruped`,
+`nonlinear`, `nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
 
 ### Home page projects block
 

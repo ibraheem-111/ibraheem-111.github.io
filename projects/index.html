@@ -128,6 +128,44 @@
                 </div>
             </section>
 
+            <section class="project tile" data-area="manipulation learning" aria-labelledby="aic-title">
+                <a class="tile-media" href="/projects/ai-for-industry-challenge.html" tabindex="-1" aria-hidden="true">
+                    <img src="/projects/assets/thumbs/aic.jpg" alt="Simulated UR5e arm inserting a fiber-optic plug into a port on a board in Gazebo" width="240" height="180" loading="lazy">
+                    <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/aic.mp4"></video>
+                    <span class="tile-status tile-status-sim">simulation</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
+                </a>
+                <div class="tile-body">
+                    <h2 id="aic-title">VLA + RL for Cable Insertion (AI for Industry Challenge)</h2>
+                    <p class="meta">Sep 2026 - Nov 2026 | EEE 598 RL for Robotics, team project, ASU</p>
+                    <p class="tile-pitch">A UR5e pushes a fiber-optic plug into the port named in a text prompt, using only its wrist cameras. We fine-tuned vision-language-action models for it and tested RL on top.</p>
+                    <ul class="chips" aria-label="Key results">
+                        <li><b>1052</b> of 3600 and the first full insertions with X-VLA</li>
+                        <li><b>731</b> demos, labels fixed</li>
+                        <li><b>1229</b> with RECAP, single run</li>
+                    </ul>
+                    <p class="tile-actions"><a href="/projects/ai-for-industry-challenge.html">case-study</a> <a href="https://github.com/ibraheem-111/eee598-aic" target="_blank" rel="noopener noreferrer">github</a> <a href="https://huggingface.co/collections/muhammad-ibraheem/eee-598-aic-cable-insertion-6ae27ff563a029e6bf17de66" target="_blank" rel="noopener noreferrer">models</a></p>
+                <details class="project-details project-toggle">
+                    <summary>
+                        <span class="toggle-num">03</span>
+                        <span class="toggle-title">full details</span>
+                        <span class="toggle-meta">expand</span>
+                    </summary>
+                    <p class="desc">Team 9 project (Muhammad Ibraheem, Chinmay Prashanth, Arjun S Yadav) on Intrinsic's AI for Industry Challenge. All insertion results are from the official AIC scorer in Gazebo.</p>
+                    <p class="tags">tech: ROS 2, Gazebo, Docker, LeRobot, PyTorch, SmolVLA, X-VLA, ACT, SAC, DSRL, RECAP</p>
+                    <ul class="list">
+                        <li>ROS 2 policy client and GPU inference server for SmolVLA, ACT and X-VLA on the official scorer.</li>
+                        <li>731 scripted demos (585 inserted). Trimming frozen, zero-action tails stopped the policy stalling short of the port.</li>
+                        <li>Fine-tuning X-VLA with its vision encoder raised the 36-trial score from 722 to 1052 of 3600.</li>
+                        <li>Tested RECAP and DSRL on top of X-VLA with repeated, paired evaluation.</li>
+                    </ul>
+                    <p class="links">
+                        <a href="/projects/ai-for-industry-challenge.html">case-study</a>
+                        <a href="https://github.com/ibraheem-111/eee598-aic" target="_blank" rel="noopener noreferrer">github</a>
+                    </p>
+                </details>
+                </div>
+            </section>
+
             <section class="project tile" data-area="aerial perception" aria-labelledby="cave-title">
                 <a class="tile-media" href="/projects/cave-exploration.html" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/cave.jpg" alt="Simulated drone lighting a cave tunnel in Gazebo" width="240" height="180" loading="lazy">
@@ -146,7 +184,7 @@
                     <p class="tile-actions"><a href="/projects/cave-exploration.html">case-study</a> <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">03</span>
+                        <span class="toggle-num">04</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -184,7 +222,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">04</span>
+                        <span class="toggle-num">05</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -222,7 +260,7 @@
                     <p class="tile-actions"><a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">05</span>
+                        <span class="toggle-num">06</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -263,7 +301,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">06</span>
+                        <span class="toggle-num">07</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -301,7 +339,7 @@
                     <p class="tile-actions"></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">07</span>
+                        <span class="toggle-num">08</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -340,7 +378,7 @@
                     <p class="tile-actions"><a href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW?utm_source=share&utm_medium=member_desktop&rcm=ACoAACSr9K8B1elJvjcX5cQr2xw1U8Rp2z8egsg" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">08</span>
+                        <span class="toggle-num">09</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
@@ -377,7 +415,7 @@
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/Design-and-Control-of-Throat-Swab-Sampling-Robot" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
-                        <span class="toggle-num">09</span>
+                        <span class="toggle-num">10</span>
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
