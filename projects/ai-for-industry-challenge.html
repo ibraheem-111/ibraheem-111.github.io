@@ -3,149 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VLA + RL for Cable Insertion (AI for Industry Challenge) | Case Study</title>
-    <meta name="description" content="Case study: fine-tuning SmolVLA and X-VLA on 585 scripted demos for connector insertion on Intrinsic's AI for Industry Challenge in Gazebo, then testing RECAP, DSRL and residual RL on top with repeated, paired evaluation.">
-    <meta name="robots" content="index,follow">
-    <meta property="og:title" content="VLA + RL for Cable Insertion (AI for Industry Challenge) | Case Study">
-    <meta property="og:description" content="A ROS 2 VLA pipeline on the official AIC Gazebo scorer: 585 demos, SmolVLA, ACT and X-VLA fine-tunes, the first full insertions, and RECAP, DSRL and residual RL tested with paired confidence intervals.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://ibraheem-111.github.io/projects/ai-for-industry-challenge.html">
-    <meta property="og:image" content="https://ibraheem-111.github.io/projects/assets/ai-for-industry-challenge/xvla_full_insertion_poster.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="VLA + RL for Cable Insertion (AI for Industry Challenge) | Case Study">
-    <meta name="twitter:description" content="SmolVLA and X-VLA fine-tuned for connector insertion in simulation, then RECAP, DSRL and residual RL tested with a seeded evaluation.">
-    <meta name="twitter:image" content="https://ibraheem-111.github.io/projects/assets/ai-for-industry-challenge/xvla_full_insertion_poster.jpg">
-    <link rel="canonical" href="https://ibraheem-111.github.io/projects/ai-for-industry-challenge.html">
+    <title>VLA + RL for Cable Insertion | Moved</title>
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://ibraheem-111.github.io/eee598-aic/">
+    <meta http-equiv="refresh" content="0; url=https://ibraheem-111.github.io/eee598-aic/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="shortcut icon" href="/favicon.svg">
     <link rel="stylesheet" href="/styles.css">
-    <!-- GoatCounter Analytics -->
-    <script data-goatcounter="https://ibraheem-111.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <a href="#mainContent" class="skip-to-content">Skip to main content</a>
     <div class="layout">
-        <nav class="top-nav" aria-label="Main navigation">
-            <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
-            <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
-        </nav>
-
         <main id="mainContent">
-            <h1>VLA + RL for Cable Insertion</h1>
-            <p class="lead">A robot arm holds a fiber-optic plug and has to push it into the right port on a randomized board, using only its wrist cameras. Our three-person team trained vision-language-action models for this on Intrinsic's AI for Industry Challenge, got the first full insertions, and tested RL methods on top with repeated, paired evaluation. All results are from the official simulator.</p>
-
-            <div class="block"><span class="prompt">$</span>cat case-study.md</div>
-
-            <section class="entry">
-                <h2>Summary</h2>
-                <p class="meta">Sep 2026 - Nov 2026 | EEE 598 Reinforcement Learning for Robotics, team project, Arizona State University</p>
-                <p class="desc">We set up the official AI for Industry Challenge (AIC) stack with a ROS 2 policy client and a GPU inference server, recorded 731 scripted demonstrations, and fine-tuned SmolVLA, ACT and X-VLA on them. Fixing a labeling bug and training X-VLA's vision encoder took the 36-trial score from 722 to 1052 of 3600 and gave the first full insertions. We then tested RECAP, DSRL and residual RL on top of X-VLA. RECAP round 2 scored 1229 in a single run, the highest single-run score, and we re-tested every method with repeated, paired evaluation. The fault that mattered was in the reward, which paid for inserting into the wrong port.</p>
-            </section>
-
-            <section class="entry">
-                <h2>The problem</h2>
-                <p class="desc">Cable and connector insertion is common in electronics assembly and still mostly done by hand. AIC turns it into a benchmark. A simulated UR5e already holds an SFP or SC plug and must insert it into the port named in a text prompt, on a board with randomized position, rotation and mounts.</p>
-                <ul class="list">
-                    <li>Input: three wrist RGB cameras (288x256), tool pose and velocity, wrist force/torque. No ground-truth port pose.</li>
-                    <li>Output: a 6-D tool twist at 10 Hz in 1 s chunks, sent to AIC's fixed-gain impedance controller.</li>
-                    <li>Limits: 60 s per trial, safety stops at 6 cm/s, 30 N and 40 cm drift. Scored out of 100 per trial by the official AIC engine in Gazebo.</li>
-                    <li>Why it is hard: neighbouring SFP ports are 23 mm apart and look identical, and the scorer allows only 5 mm of sideways error for a partial insertion. A scripted expert given ground-truth poses scores 1039 of 1200, so the difficulty is perception and alignment, not motion.</li>
-                </ul>
-            </section>
-
-            <section class="entry">
-                <h2>What we built</h2>
-                <ul class="list">
-                    <li><strong>Simulation and VLA pipeline.</strong> The official AIC Gazebo scorer in Docker and Distrobox with ROS 2 Kilted, a ROS 2 policy client, and a separate GPU server for SmolVLA, ACT and X-VLA over a local socket. Safety stops for speed, drift and force. Warm inference 142 to 165 ms.</li>
-                    <li><strong>Found a silent 50x slowdown.</strong> Gazebo was rendering on the CPU at about 2% of real time because it started before the container's GPU libraries were linked. Waiting for the setup marker brought it to a real-time factor of 0.99 to 1.17.</li>
-                    <li><strong>Demonstration data.</strong> AIC's scripted expert on randomized boards: 731 trials, 585 inserted, 95k frames, published as LeRobot datasets on Hugging Face.</li>
-                    <li><strong>Fixed the labels.</strong> About 55% of every demo was the arm frozen after the plug seated, and actions taken from measured motion read "stop" during the push. Trimming the tail, relabeling from commanded poses and adding wrist force/torque stopped the policy from stalling short of the port.</li>
-                    <li><strong>Imitation baselines.</strong> SmolVLA (450M, action expert only), ACT (52M, from scratch) and X-VLA (0.9B, all weights including the vision encoder), all on a 12 GB RTX 5070.</li>
-                    <li><strong>Port detector.</strong> A target-conditioned ResNet-18 heatmap detector trained on 531k auto-labeled images and triangulated from three cameras: 1.1 mm median 3D error on held-out boards, 76% recall.</li>
-                    <li><strong>RL on top of X-VLA.</strong> RECAP, after Physical Intelligence's pi*0.6: each 1 s chunk of the policy's own rollouts is labeled by advantage, and X-VLA is fine-tuned with "Advantage: positive" or "negative" in the prompt (two rounds). DSRL (Wagenmaker et al., CoRL 2025): SAC picks X-VLA's flow-matching start noise while the VLA stays frozen. A residual SAC policy (a bounded 2 cm/s velocity correction on frozen X-VLA, 280 episodes) was also tried, but only in a single run.</li>
-                    <li><strong>Evaluation and infrastructure.</strong> Parallel Gazebo simulators in one container, isolated per environment by Zenoh port, ROS domain and Gazebo partition, made rollout collection about twice as fast. The repeated evaluation ran each checkpoint and the base in three passes of 36 trials and compared them with paired bootstrap CIs.</li>
-                </ul>
-                <p class="desc">Team 9: Muhammad Ibraheem, Chinmay Prashanth and Arjun S Yadav. This page describes the team's work as a whole. Arjun also ran a real-hardware track, described below; it is not part of these simulation results.</p>
-            </section>
-
-            <section class="entry">
-                <h2>Results (simulation)</h2>
-                <p class="desc">Every number here is from the official AIC scorer in Gazebo. The 36-trial runs use 12 held-out boards from each of two seeds plus 12 training boards, max 3600.</p>
-                <ul class="list">
-                    <li>Starting point, 6 trials: untrained SmolVLA 29 of 600, the scripted expert with ground-truth poses 414 of 600.</li>
-                    <li>SmolVLA v3: 722, one partial insertion. ACT from scratch was no better on the 12 held-out trials (268 vs 272 of 1200).</li>
-                    <li>X-VLA with the vision encoder trained: 1052, the first full insertions (2 full, 1 partial, all SFP).</li>
-                    <li>Single runs on top of X-VLA: RECAP round 2 at 20k steps 1229 (the highest single run), RECAP round 1 1163, DSRL 1077, X-VLA with the camera port estimate as input 896, RECAP round 2 at 40k steps 949. Residual SAC scored 1011 in its only run, which is inconclusive.</li>
-                    <li>Repeated evaluation (3 passes of 36 trials, base in every pass): X-VLA alone scored 1135, 1146 and 1027 (mean 30.6 per trial, 2 full insertions in 108 trials). Change in points per trial against X-VLA, paired bootstrap 95% CI: RECAP round 1 -3.4 [-7.3, +0.5], RECAP round 2 at 20k -0.6 [-5.1, +4.1], RECAP round 2 at 40k -2.9 [-6.3, +0.3], DSRL -2.8 [-7.7, +2.3], camera port estimate as input +1.0 [-1.8, +3.7]. RECAP round 2 at 20k made 4 full insertions in 108 trials against X-VLA's 2. A separate seeded study with 3 to 6 training runs per method agrees.</li>
-                    <li>The reward: the original RL reward paid for an insertion into any port. RECAP round 1 made 6 wrong-port insertions in 108 trials, where X-VLA made none. A fixed reward tracks the official score far better (Spearman 0.86 vs 0.35). Fixing the reward was the only significant effect: DSRL with the fixed reward scored +5.5 points per trial [1.6, 9.9] above DSRL with the original reward.</li>
-                    <li>Why DSRL could not help: X-VLA reaches the right depth but misses a median 44 mm sideways, often landing in the neighbouring port, while steering its noise moves the plug only about 2 mm. DSRL's SAC critic also diverged.</li>
-                </ul>
-            </section>
-
-            <section class="entry">
-                <h2>Videos</h2>
-                <figure class="figure">
-                    <video controls muted playsinline preload="none" poster="/projects/assets/ai-for-industry-challenge/xvla_full_insertion_poster.jpg" width="1152" height="714">
-                        <source src="/projects/assets/ai-for-industry-challenge/xvla_full_insertion.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Fine-tuned X-VLA inserts an SFP plug on a held-out board (seed 101, trial 8). Top: two observer cameras. Bottom: the three wrist cameras the policy sees. The caption bar names the policy, the task and the outcome.</figcaption>
-                </figure>
-                <figure class="figure">
-                    <video controls muted playsinline preload="none" poster="/projects/assets/ai-for-industry-challenge/recap_r2_insertion_poster.jpg" width="1152" height="714">
-                        <source src="/projects/assets/ai-for-industry-challenge/recap_r2_insertion.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>X-VLA after two rounds of RECAP (20k steps, the highest single-run score) inserts into sfp_port_1 on a held-out board at about 58 s (seed 100, trial 9). A chosen success, not an average.</figcaption>
-                </figure>
-                <figure class="figure">
-                    <video controls muted playsinline preload="none" poster="/projects/assets/ai-for-industry-challenge/xvla_vs_recap_same_trial_poster.jpg" width="1920" height="596">
-                        <source src="/projects/assets/ai-for-industry-challenge/xvla_vs_recap_same_trial.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Same held-out trial (seed 100, trial 11). Left: X-VLA stops just short. Its overlay reads "no insertion", but the official scorer counted a partial insertion. Right: after one round of RECAP it inserts at 51 s. A chosen clip, not an average.</figcaption>
-                </figure>
-            </section>
-
-            <section class="entry">
-                <h2>Team hardware track (Arjun S Yadav)</h2>
-                <p class="desc">This part is Arjun's work on a different task, on real hardware. He collected two-handed demonstrations of unscrewing a nut from a bolt and fine-tuned pi0.5 on 684 of them for a real bimanual robot. It reached the plate in 61 of 61 tries but never got the nut off. DSRL and residual RL around pi0.5, trained in Isaac Sim, did not change the outcome. His ablations suggest this policy leaned on robot state more than on its cameras.</p>
-                <figure class="figure">
-                    <img src="/projects/assets/ai-for-industry-challenge/hw_wrist_cameras.jpg" alt="Left and right wrist camera views of the real bimanual robot's yellow grippers, with the bolt and nut plate on the table and a timeline of gripper events below." loading="lazy" width="996" height="720">
-                    <figcaption>Both wrist cameras at the start of a real bolt and nut demonstration. The bars mark left and right gripper events. Photo from Arjun's hardware logs.</figcaption>
-                </figure>
-                <figure class="figure">
-                    <img src="/projects/assets/ai-for-industry-challenge/hw_handheld_demo.jpg" alt="Left and right wrist camera views looking down at the white bolt and nut plate, with a red nut and the yellow gripper fingers." loading="lazy" width="908" height="600">
-                    <figcaption>Left and right wrist cameras over the bolt and nut plate. Photo from Arjun's hardware logs.</figcaption>
-                </figure>
-            </section>
-
-            <section class="entry">
-                <h2>What I learned</h2>
-                <ul class="list">
-                    <li>Check the data before the model. The biggest early jump came from fixing frozen, zero-action labels, not from a bigger network.</li>
-                    <li>For millimetre insertion, the vision encoder has to train. SmolVLA with frozen vision never fully inserted. X-VLA with all weights trained did.</li>
-                    <li>A single 36-trial run cannot rank methods when the baseline moves by about 120 points between passes. Use repeated, paired evaluation before claiming a gain.</li>
-                    <li>Measure what an RL method can reach before running it. Noise steering cannot close a 44 mm miss 2 mm at a time.</li>
-                    <li>Check the reward against the real scorer. Ours paid for wrong-port insertions, and RECAP learned from them.</li>
-                </ul>
-            </section>
-
-            <section class="entry">
-                <h2>Links</h2>
-                <p class="links">
-                    <a href="https://github.com/ibraheem-111/eee598-aic" target="_blank" rel="noopener noreferrer">github</a>
-                    <a href="https://huggingface.co/collections/muhammad-ibraheem/eee-598-aic-cable-insertion-6ae27ff563a029e6bf17de66" target="_blank" rel="noopener noreferrer">datasets-and-models</a>
-                    <a href="https://huggingface.co/muhammad-ibraheem/xvla-recap-v2-20k" target="_blank" rel="noopener noreferrer">recap-round-2-model (single-run high)</a>
-                    <a href="https://www.intrinsic.ai/events/ai-for-industry-challenge" target="_blank" rel="noopener noreferrer">ai-for-industry-challenge</a>
-                    <a href="/projects/">back-to-projects</a>
-                </p>
-            </section>
+            <p class="lead">This case study now lives on the project website: <a href="https://ibraheem-111.github.io/eee598-aic/">ibraheem-111.github.io/eee598-aic</a>.</p>
         </main>
-
-        <footer>
-            <div><span class="prompt">$</span>echo "© 2026 Muhammad Ibraheem"</div>
-        </footer>
     </div>
 </body>
 </html>

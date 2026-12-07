@@ -23,7 +23,7 @@ robots.txt, sitemap.xml    SEO
 projects/
   index.html               All projects, newest first, one card each
   <slug>.html              Case studies (aerial-manipulation, soft-pneumatic-arm,
-                           ai-for-industry-challenge, cave-exploration,
+                           cave-exploration,
                            nl-pick-and-place, nonlinear-peer-aware-cost-estimation,
                            quadruped-rl-2dof-spine)
   assets/<slug>/           Figures, videos and posters for that case study
@@ -60,6 +60,8 @@ Each project is `<section class="project" aria-labelledby="<id>-title">` with
 `<h2 id="<id>-title"><img class="project-thumb" src="/projects/assets/thumbs/<id>.jpg" ...>Title</h2>`,
 a `.meta` line, and a `project-toggle` card. Ids: `uam`, `softarm`, `aic`, `cave`, `quadruped`,
 `nonlinear`, `nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
+The `aic` card links to its team project site (`/eee598-aic/`, a separate repo);
+`projects/ai-for-industry-challenge.html` only redirects there.
 
 ### Home page projects block
 
