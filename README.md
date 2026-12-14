@@ -9,9 +9,12 @@ It follows the visitor's light or dark system setting.
 ## Structure
 
 ```
-index.html            Bio, education, technical focus, two newest projects
-experience.html       Experience
-contact.html          Contact links
+index.html            Home: one-screen pitch and three highlight projects
+about/index.html      Experience, education, skills, contact
+research/index.html   Work heading toward a paper or thesis
+resume.pdf            Résumé linked from the menu
+experience.html,
+contact.html          Forwards to /about/
 styles.css            All styling (light + dark mode)
 projects/index.html   All projects with thumbnails
 projects/<slug>.html  Case studies

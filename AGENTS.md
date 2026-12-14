@@ -12,9 +12,12 @@ each page is the GoatCounter analytics tag. Pushing to `main` deploys.
 ## Layout
 
 ```
-index.html                 Bio (home): profile, education, technical focus, 2 newest projects
-experience.html            Work and research experience
-contact.html               Email, GitHub, LinkedIn
+index.html                 Home: one-screen pitch, "currently" line, links, 3 highlight tiles
+about/index.html           Experience, education, skills, contact (#experience, #contact, ...)
+research/index.html        Work heading toward a paper or thesis, with status per entry
+resume.pdf                 Résumé linked from the menu (compiled from ~/ibraheem_resume)
+experience.html,
+contact.html               Meta-refresh forwards to /about/#experience and /about/#contact
 styles.css                 All styling for every page (light + dark mode)
 favicon.svg
 ibraheem-coit-tower.jpeg   Profile photo; also og:image / twitter:image on most pages
@@ -22,10 +25,11 @@ robots.txt, sitemap.xml    SEO
 .nojekyll                  Serve files as-is (no Jekyll)
 projects/
   index.html               All projects, newest first, one card each
-  <slug>.html              Case studies (aerial-manipulation, soft-pneumatic-arm,
+  <slug>.html              Case studies (soft-pneumatic-arm,
                            cave-exploration,
                            nl-pick-and-place, nonlinear-peer-aware-cost-estimation,
-                           quadruped-rl-2dof-spine)
+                           quadruped-rl-2dof-spine). aerial-manipulation.html and
+                           ai-for-industry-challenge.html only redirect.
   assets/<slug>/           Figures, videos and posters for that case study
   assets/thumbs/<id>.jpg   240x180 thumbnail per project card
 ```
@@ -38,8 +42,8 @@ Every page is a multi-page site, not a single-page app. Each page has the same s
 
 - `<a class="skip-to-content" href="#mainContent">`
 - `<div class="layout">` wrapping a `<nav class="top-nav">` with links
-  `~/ibraheem`, `bio`, `projects`, `experience`, `contact`. The current page's link carries
-  `aria-current="page"`.
+  `~/ibraheem`, `projects`, `research`, `about`, `résumé` (`/resume.pdf`) and `email`
+  (mailto). The current page's link carries `aria-current="page"`.
 - `<main id="mainContent">` holding `<section class="entry">` blocks
 - `<footer>` with the `$ echo "© ..."` line
 
@@ -58,15 +62,25 @@ All internal links and asset paths are **root-relative** (`/styles.css`, `/proje
 
 Each project is `<section class="project" aria-labelledby="<id>-title">` with
 `<h2 id="<id>-title"><img class="project-thumb" src="/projects/assets/thumbs/<id>.jpg" ...>Title</h2>`,
-a `.meta` line, and a `project-toggle` card. Ids: `uam`, `softarm`, `aic`, `cave`, `quadruped`,
+a `.meta` line, and a `project-toggle` card. Tiles sit in two groups: `#featured`
+(projects with a case study or project site) and `#more`. Ids: `uam`, `softarm`, `aic`, `cave`, `quadruped`,
 `nonlinear`, `nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
 The `aic` card links to its team project site (`/eee598-aic/`, a separate repo);
 `projects/ai-for-industry-challenge.html` only redirects there.
+The `uam` card, its home highlight and its research entry link to the project report
+(`/aerial-manipulation-leaf-sampling/`, built from `docs/` in that repo);
+`projects/aerial-manipulation.html` only redirects there. Its demo link is `#results`.
 
-### Home page projects block
+### Case-study summary box
 
-`index.html` shows `ls ./projects/ --sort=time | head -2`: the **two newest** projects,
-reusing text already on `projects/index.html`. Update it when a newer project is added.
+Every case study opens with `<dl class="summary-box">` right after the lead: `problem`,
+`my role`, `result`, `stack`, `status`. The status row says what is simulation and what
+is hardware.
+
+### Home page highlights
+
+`index.html` shows three `.highlight` tiles (`ls ./projects --featured | head -3`),
+reusing text and thumbnails from `projects/index.html`. Keep the "currently" line current.
 
 ---
 
@@ -105,7 +119,7 @@ From Ibraheem's writing rules (`~/ibraheem_resume/CLAUDE.md`):
 2. Add a `<section class="project">` at the top of `projects/index.html` and renumber cards.
 3. Optional case study: `projects/<slug>.html` copied from an existing one, assets in
    `projects/assets/<slug>/`, set `og:image`/`twitter:image`, and add it to `sitemap.xml`.
-4. Update the two-project block on `index.html`.
+4. Update the highlight tiles on `index.html` if the new project should be one of the three.
 
 ### Add a page
 Copy the shell from an existing page, add a `top-nav` link on **every** page, add it to
@@ -133,6 +147,6 @@ Replace `ibraheem-coit-tower.jpeg` or update its `<img>` in `index.html` and the
 
 ## Guardrails
 
-- Keep project ids, case-study filenames and `#controller-comparison` stable; other pages link to them.
+- Keep project ids and case-study filenames stable, redirect pages included; other pages link to them.
 - Make small, reviewable edits. Avoid reformatting whole HTML files.
 - Don't add frameworks, build tooling or site JavaScript without being asked.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | Muhammad Ibraheem</title>
+    <meta name="description" content="Research directions and work heading toward publication by Muhammad Ibraheem: human-aware planning, aerial manipulation and GNSS-denied exploration.">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="Research | Muhammad Ibraheem">
+    <meta property="og:description" content="Research directions and work heading toward publication by Muhammad Ibraheem: human-aware planning, aerial manipulation and GNSS-denied exploration.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ibraheem-111.github.io/research/">
+    <meta property="og:image" content="https://ibraheem-111.github.io/ibraheem-coit-tower.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Research | Muhammad Ibraheem">
+    <meta name="twitter:description" content="Research directions and work heading toward publication by Muhammad Ibraheem: human-aware planning, aerial manipulation and GNSS-denied exploration.">
+    <meta name="twitter:image" content="https://ibraheem-111.github.io/ibraheem-coit-tower.jpeg">
+    <link rel="canonical" href="https://ibraheem-111.github.io/research/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <!-- GoatCounter Analytics -->
+    <script data-goatcounter="https://ibraheem-111.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+    <a href="#mainContent" class="skip-to-content">Skip to main content</a>
+    <div class="layout">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="/">~/ibraheem</a>
+            <a href="/projects/">projects</a>
+            <a href="/research/" aria-current="page">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
+        </nav>
+
+        <main id="mainContent">
+            <h1>Research</h1>
+            <p class="lead">Work that is heading toward a paper or a thesis. Each entry says where it stands and whether its results are from simulation or hardware.</p>
+
+            <div class="block"><span class="prompt">$</span>cat research/status.txt</div>
+
+            <section class="entry" aria-labelledby="r-peer-title">
+                <h2 id="r-peer-title">Human-aware planning with intent inference</h2>
+                <p class="status-line"><b>manuscript in progress</b> (IJRR) | hardware | GHOST Lab, ASU, Aug 2025 - Apr 2026</p>
+                <p class="desc">A mobile robot shares space with a person whose goal it does not know. It infers that goal with Bayesian intent inference and plans with an MPC on a nonlinear peer-aware cost. I built the motion-capture calibration, the EKF on the mocap data, the ROS control and feedback nodes, and the MPC loop on the real robot.</p>
+                <p class="links"><a href="/projects/nonlinear-peer-aware-cost-estimation.html">case-study</a> <a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
+            </section>
+
+            <section class="entry" aria-labelledby="r-uam-title">
+                <h2 id="r-uam-title">Aerial manipulation and active perception</h2>
+                <p class="status-line"><b>ongoing</b> | simulation + bench bring-up | with Prof. Jnaneshwar Das, ASU, Oct 2026 - present</p>
+                <p class="desc">A drone that reaches a leaf with an arm instead of landing next to the plant. A whole-body MPC plans for the vehicle and the arm together. In simulation it keeps the end effector within 7 mm RMS under noise, delay and wind. Through PX4 it kept contact with a wall 99.9% of the time but averaged 3.40 N on a 4 N command, so force tracking is still open. The real F450 has only been tested on the bench. My planned MS thesis is on active perception with Prof. Das.</p>
+                <p class="links"><a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">report</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a></p>
+            </section>
+
+            <section class="entry" aria-labelledby="r-cave-title">
+                <h2 id="r-cave-title">GNSS-denied cave exploration</h2>
+                <p class="status-line"><b>report drafted, roadmap written</b> | simulation | ASU, Feb 2026 - May 2026</p>
+                <p class="desc">A PX4 quadrotor maps an unknown cave with no GPS, using RGB-D visual odometry fused into EKF2, frontier exploration and reactive lidar avoidance. The IEEE-format report covers the system and the estimator design. Known limitations remain in local-planner robustness and obstacle avoidance; the research roadmap sets out what a publishable version needs.</p>
+                <p class="links"><a href="/projects/cave-exploration.html">case-study</a> <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a></p>
+            </section>
+
+            <section class="entry" aria-labelledby="r-interests-title">
+                <h2 id="r-interests-title">Interests</h2>
+                <p class="desc">Robot learning, controls and autonomous systems.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div><span class="prompt">$</span>echo "© 2026 Muhammad Ibraheem"</div>
+        </footer>
+    </div>
+</body>
+</html>

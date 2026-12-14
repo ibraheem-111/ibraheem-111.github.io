@@ -27,22 +27,31 @@
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
             <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
-            <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/projects/">projects</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
             <h1>Autonomous Cave Exploration Drone (GNSS-Denied)</h1>
-            <p class="lead">Frontier-based autonomous mapping of a GNSS-denied cave with a PX4/Gazebo quadrotor — RGB-D SLAM, external-vision EKF2 fusion, and reactive lidar avoidance.</p>
+            <p class="lead">Frontier-based autonomous mapping of a GNSS-denied cave with a PX4/Gazebo quadrotor with RGB-D SLAM, external-vision EKF2 fusion and reactive lidar avoidance.</p>
+
+            <dl class="summary-box" aria-label="Summary">
+                <dt>problem</dt><dd>Map an unknown cave with no GPS or compass, avoid the walls, and fly home.</dd>
+                <dt>my role</dt><dd>Built the simulation stack: sensors, the GNSS-denied estimator setup, the odometry bridge and the autonomy node.</dd>
+                <dt>result</dt><dd>End-to-end GNSS-denied autonomous mapping, from RTAB-Map visual odometry through EKF2 to frontier exploration and return.</dd>
+                <dt>stack</dt><dd>ROS 2, PX4, Gazebo, RTAB-Map, Python, 2D lidar</dd>
+                <dt>status</dt><dd>Simulation only. Known limitations remain in the local planner.</dd>
+            </dl>
 
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 
             <section class="entry">
                 <h2>Summary</h2>
                 <p class="meta">Apr 2026 - May 2026 | Arizona State University</p>
-                <p class="desc">Built a full simulation stack for autonomous mapping of an unknown cave where GNSS and compass are unavailable. A PX4/Gazebo quadrotor with RGB-D sensing, 2D lidar, and a front spotlight estimates its own motion visually, explores toward map frontiers, avoids walls reactively, and returns home — all without a global position source.</p>
+                <p class="desc">Built a full simulation stack for autonomous mapping of an unknown cave where GNSS and compass are unavailable. A PX4/Gazebo quadrotor with RGB-D sensing, 2D lidar, and a front spotlight estimates its own motion visually, explores toward map frontiers, avoids walls reactively, and returns home, all without a global position source.</p>
             </section>
 
             <section class="entry">
@@ -82,7 +91,7 @@
                     <li>End-to-end GNSS-denied autonomous mapping working in simulation: PX4 SITL &harr; Gazebo &harr; ROS 2 &harr; RTAB-Map VIO &harr; EKF2 external-vision fusion &harr; frontier exploration.</li>
                     <li>~2,900 lines of original Python, anchored by a 2,400+ line offboard autonomy state machine.</li>
                     <li>Drafted an IEEE-format report covering the system architecture and the GNSS-denied estimator design.</li>
-                    <li>Honest scope: this is a course-project demonstration. Known limitations remain in local-planner robustness and obstacle avoidance — captured in a research roadmap toward a publishable contribution.</li>
+                    <li>Honest scope: this is a course-project demonstration. Known limitations remain in local-planner robustness and obstacle avoidance, captured in a research roadmap toward a publishable contribution.</li>
                 </ul>
                 <p class="links">
                     <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a>

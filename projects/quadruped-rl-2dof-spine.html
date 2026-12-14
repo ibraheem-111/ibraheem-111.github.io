@@ -27,29 +27,38 @@
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
             <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
-            <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/projects/">projects</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
             <h1>Quadruped RL with 2-DoF Spine</h1>
-            <p class="lead">Current month-long challenge: hardware modification plus reinforcement learning control.</p>
+            <p class="lead">A simulated Unitree Go2 with a 2-joint spine added to its model, trained with RL in Isaac Lab to turn tight hallway corners.</p>
+
+            <dl class="summary-box" aria-label="Summary">
+                <dt>problem</dt><dd>Turn tight corners in a narrow hallway with a quadruped whose body cannot bend.</dd>
+                <dt>my role</dt><dd>Personal project. Added a 2-joint spine to the Go2 model and trained the RL policy.</dd>
+                <dt>result</dt><dd>The policy completes hallway turns in nominal simulation conditions.</dd>
+                <dt>stack</dt><dd>Isaac Lab, Isaac Sim, reinforcement learning, Python, Blender</dd>
+                <dt>status</dt><dd>Simulation only. No physical Go2 was modified.</dd>
+            </dl>
 
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 
             <section class="entry">
                 <h2>Summary</h2>
-                <p class="meta">Feb 2026 - Present | Personal challenge | Tempe, AZ</p>
+                <p class="meta">Feb 2026 - Mar 2026 | Personal challenge | Tempe, AZ</p>
                 <p class="desc">Modified a Unitree Go2 by introducing a 2-joint spine and trained an RL policy for narrow-hallway, tight-corner navigation.</p>
             </section>
 
             <section class="entry">
                 <h2>What I built</h2>
                 <ul class="list">
-                    <li>Mechanical change to add 2-DoF spine behavior.</li>
-                    <li>Policy training loop in Isaac Sim.</li>
+                    <li>A 2-DoF dorsal-plane spine added to the Go2 model in Blender.</li>
+                    <li>Policy training loop in Isaac Lab.</li>
                     <li>Observation and action design using IMU + joint states + relative obstacle/goal pose.</li>
                     <li>Iterative environment and reward tuning for robust cornering.</li>
                 </ul>

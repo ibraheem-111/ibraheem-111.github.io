@@ -28,15 +28,16 @@
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
             <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
             <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
             <h1>Projects</h1>
-            <p class="lead">Robots I have built and controlled, newest first. Hover a tile (or scroll on a phone) to see it move.</p>
+            <p class="lead">Robots I have built and controlled, newest first. Featured projects have a full write-up. Hover a tile (or scroll on a phone) to see it move.</p>
 
             <div class="block"><span class="prompt">$</span>ls ./projects --sort=time</div>
 
@@ -51,8 +52,10 @@
                 <input type="radio" name="area" id="f-hw"><label for="f-hw">real hardware</label>
             </fieldset>
 
+            <h2 class="group-label" id="featured">Featured</h2>
+
             <section class="project tile" data-area="aerial manipulation control" aria-labelledby="uam-title">
-                <a class="tile-media" href="/projects/aerial-manipulation.html" tabindex="-1" aria-hidden="true">
+                <a class="tile-media" href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/uam.jpg" alt="MPC-controlled quadrotor with arm in MuJoCo" width="240" height="180" loading="lazy">
                     <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/uam.mp4"></video>
                     <span class="tile-status tile-status-sim">simulation + bench bring-up</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
@@ -63,10 +66,10 @@
                     <p class="tile-pitch">A drone with a 3-DoF arm that reaches and touches targets, flown by one whole-body MPC.</p>
                     <ul class="chips" aria-label="Key results">
                         <li><b>7 mm</b> end-effector error (tuned PID: 27 mm)</li>
-                        <li><b>50 Hz</b> MPC, 2.5 ms median solve</li>
-                        <li><b>2 to 4 N</b> held on contact</li>
+                        <li><b>50 Hz</b> MPC, 2.6 ms median solve</li>
+                        <li><b>6.6%</b> contact lost (plain MPC: 60%)</li>
                     </ul>
-                    <p class="tile-actions"><a href="/projects/aerial-manipulation.html">case-study</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a> <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a></p>
+                    <p class="tile-actions"><a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">report</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a> <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/#results" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">01</span>
@@ -76,15 +79,15 @@
                     <p class="desc">A quadrotor with a 3-DoF arm, controlled by a whole-body MPC in MuJoCo and through unmodified PX4. Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</p>
                     <p class="tags">tech: MuJoCo, CasADi, ACADOS, MPC, PX4, ROS 2, uXRCE-DDS, Python</p>
                     <ul class="list">
-                        <li>Whole-body MPC at 50 Hz with a 2.5 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
+                        <li>Whole-body MPC at 50 Hz with a 2.6 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
                         <li>End-effector error of 7 mm under realistic conditions, against 27 mm for a tuned PID.</li>
-                        <li>Force-aware contact control holding 2 to 4 N on a board, losing contact 6.6% of the time against 60%.</li>
-                        <li>Trimmed PX4 firmware to fit the Cube Black's RAM and brought up the DDS link to ROS 2 on the bench.</li>
+                        <li>Force-aware contact control against a wall. In disturbed standalone runs it lost contact 6.6% of the time against 60% for plain MPC. Through PX4 it kept contact 99.9% of the time but averaged 3.40 N on a 4 N command.</li>
+                        <li>Trimmed PX4 firmware to fit the Cube Black's RAM and brought up the DDS link to ROS 2 on the bench. All four motors spun under transmitter control with the propellers removed.</li>
                     </ul>
                     <p class="links">
-                        <a href="/projects/aerial-manipulation.html">case-study</a>
+                        <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">report</a>
                         <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a>
-                        <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a>
+                        <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/#results" target="_blank" rel="noopener noreferrer">demo</a>
                     </p>
                 </details>
                 </div>
@@ -206,20 +209,20 @@
             </section>
 
             <section class="project tile" data-area="learning legged" aria-labelledby="quadruped-title">
-                <a class="tile-media" href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <a class="tile-media" href="/projects/quadruped-rl-2dof-spine.html" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/quadruped.jpg" alt="Quadruped with spine in Isaac Sim" width="240" height="180" loading="lazy">
                     <span class="tile-status tile-status-sim">simulation</span>
                 </a>
                 <div class="tile-body">
                     <h2 id="quadruped-title">Quadruped RL with 2-DoF Spine</h2>
-                    <p class="meta">Feb 2026 - Present | Personal month-long challenge | Tempe, AZ</p>
+                    <p class="meta">Feb 2026 - Mar 2026 | Personal month-long challenge | Tempe, AZ</p>
                     <p class="tile-pitch">A Unitree Go2 with an added 2-joint spine, trained with RL to turn tight hallway corners.</p>
                     <ul class="chips" aria-label="Key results">
                         <li><b>2-DoF spine</b> added to Go2</li>
                         <li><b>RL</b> policy in Isaac Sim</li>
                         <li>IMU + joint + goal-pose observations</li>
                     </ul>
-                    <p class="tile-actions"><a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
+                    <p class="tile-actions"><a href="/projects/quadruped-rl-2dof-spine.html">case-study</a> <a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">05</span>
@@ -234,7 +237,7 @@
                         <li>Iteratively tuned rewards and simulation constraints for robust tight-corner and hallway navigation.</li>
                     </ul>
                     <p class="links">
-                        <span class="disabled">case-study (on hold)</span>
+                        <a href="/projects/quadruped-rl-2dof-spine.html">case-study</a>
                         <a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a>
                         <span class="disabled">demo (todo)</span>
                     </p>
@@ -243,13 +246,13 @@
             </section>
 
             <section class="project tile" data-area="control mobile hw" aria-labelledby="nonlinear-title">
-                <a class="tile-media" href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <a class="tile-media" href="/projects/nonlinear-peer-aware-cost-estimation.html" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/nonlinear.jpg" alt="Human and robot trajectories toward their goals" width="240" height="180" loading="lazy">
                     <span class="tile-status tile-status-hw">hardware</span>
                 </a>
                 <div class="tile-body">
                     <h2 id="nonlinear-title">Nonlinear Peer-Aware Cost Estimation</h2>
-                    <p class="meta">Aug 2025 - Ongoing | GHOST Lab, ASU</p>
+                    <p class="meta">Aug 2025 - Apr 2026 | GHOST Lab, ASU</p>
                     <p class="tile-pitch">A mobile robot that infers a human's intent and plans around them in real time.</p>
                     <ul class="chips" aria-label="Key results">
                         <li><b>MPC</b> on a nonlinear peer-aware cost</li>
@@ -257,7 +260,7 @@
                         <li><b>Bayesian</b> intent inference</li>
                         <li>IJRR submission in progress</li>
                     </ul>
-                    <p class="tile-actions"><a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
+                    <p class="tile-actions"><a href="/projects/nonlinear-peer-aware-cost-estimation.html">case-study</a> <a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">06</span>
@@ -276,7 +279,7 @@
                         <li>Integrated Bayesian intent inference for belief-aware decision making.</li>
                     </ul>
                     <p class="links">
-                        <span class="disabled">case-study (on hold)</span>
+                        <a href="/projects/nonlinear-peer-aware-cost-estimation.html">case-study</a>
                         <a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a>
                         <span class="disabled">demo (todo)</span>
                     </p>
@@ -285,7 +288,7 @@
             </section>
 
             <section class="project tile" data-area="manipulation perception hw" aria-labelledby="nlpp-title">
-                <a class="tile-media" href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <a class="tile-media" href="/projects/nl-pick-and-place.html" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/nlpp.jpg" alt="Coloured blocks on the work table" width="240" height="180" loading="lazy">
                     <span class="tile-status tile-status-hw">hardware</span>
                 </a>
@@ -298,7 +301,7 @@
                         <li><b>stereo</b> size, colour and depth</li>
                         <li>retry + verification loop</li>
                     </ul>
-                    <p class="tile-actions"><a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
+                    <p class="tile-actions"><a href="/projects/nl-pick-and-place.html">case-study</a> <a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">07</span>
@@ -314,13 +317,15 @@
                         <li>Added retry and verification loops for failed manipulations.</li>
                     </ul>
                     <p class="links">
-                        <span class="disabled">case-study (on hold)</span>
+                        <a href="/projects/nl-pick-and-place.html">case-study</a>
                         <a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a>
                         <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a>
                     </p>
                 </details>
                 </div>
             </section>
+
+            <h2 class="group-label" id="more">More projects</h2>
 
             <section class="project tile" data-area="control hw" aria-labelledby="lqr-title">
                 <div class="tile-media">

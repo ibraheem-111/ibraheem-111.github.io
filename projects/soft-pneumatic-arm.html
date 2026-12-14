@@ -27,15 +27,24 @@
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
             <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
-            <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/projects/">projects</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
             <h1>Soft Pneumatic Arm Control</h1>
             <p class="lead">A soft arm made of 20 air pouches that responds to a command half a second late. I identified a small model of it from the signals the real robot has, and built an MPC that plans across the delay. In simulation it tracks a 7 mm circle to 0.03 mm. Hardware experiments are next.</p>
+
+            <dl class="summary-box" aria-label="Summary">
+                <dt>problem</dt><dd>A soft arm of 20 air pouches that responds to a command 0.5 s late, so a reactive controller is always reacting to the past.</dd>
+                <dt>my role</dt><dd>Team of two with Nikoletta Biri. I wrote the system identification, the MPC and the benchmark.</dd>
+                <dt>result</dt><dd><b>0.03 mm</b> error on a 7 mm circle. 0.12 mm on the instructor's test, against 1.26 mm for the template PID.</dd>
+                <dt>stack</dt><dd>Python, MuJoCo, system identification, MPC, sliding mode control</dd>
+                <dt>status</dt><dd>Results are from simulation. Experiments on the physical arm start in December 2026.</dd>
+            </dl>
 
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 

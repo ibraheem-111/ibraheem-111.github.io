@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bio | Muhammad Ibraheem</title>
-    <meta name="description" content="Bio of Muhammad Ibraheem, robotics-focused engineer with software, controls, and ML experience.">
+    <title>Muhammad Ibraheem | Robotics Engineer</title>
+    <meta name="description" content="Muhammad Ibraheem builds controllers and learning systems for robots: aerial manipulation, soft arms and robot learning.">
     <meta name="robots" content="index,follow">
-    <meta property="og:title" content="Bio | Muhammad Ibraheem">
-    <meta property="og:description" content="Background, education, and technical focus in robotics and software.">
+    <meta property="og:title" content="Muhammad Ibraheem | Robotics Engineer">
+    <meta property="og:description" content="Muhammad Ibraheem builds controllers and learning systems for robots: aerial manipulation, soft arms and robot learning.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ibraheem-111.github.io/">
     <meta property="og:image" content="https://ibraheem-111.github.io/ibraheem-coit-tower.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bio | Muhammad Ibraheem">
-    <meta name="twitter:description" content="Background and technical focus in robotics.">
+    <meta name="twitter:title" content="Muhammad Ibraheem | Robotics Engineer">
+    <meta name="twitter:description" content="Muhammad Ibraheem builds controllers and learning systems for robots: aerial manipulation, soft arms and robot learning.">
     <meta name="twitter:image" content="https://ibraheem-111.github.io/ibraheem-coit-tower.jpeg">
     <link rel="canonical" href="https://ibraheem-111.github.io/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -26,76 +26,73 @@
     <a href="#mainContent" class="skip-to-content">Skip to main content</a>
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
-            <a href="/">~/ibraheem</a>
-            <a href="/" aria-current="page">bio</a>
+            <a href="/" aria-current="page">~/ibraheem</a>
             <a href="/projects/">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
-            <h1>Bio</h1>
-            <p class="lead">Robotics-focused engineer with software, controls, and applied machine learning experience.</p>
-
-            <section class="entry profile-entry">
-                <img src="/ibraheem-coit-tower.jpeg" alt="Portrait of Muhammad Ibraheem" class="profile-photo">
+            <section class="hero">
+                <img src="/ibraheem-coit-tower.jpeg" alt="Portrait of Muhammad Ibraheem" class="profile-photo" width="120" height="150">
                 <div>
-                    <p class="desc"><strong>name:</strong> Muhammad Ibraheem</p>
-                    <p class="desc"><strong>role:</strong> MS Robotics and Autonomous Systems Student</p>
-                    <p class="desc"><strong>focus:</strong> robot learning, controls, autonomous systems</p>
-                    <p class="desc"><strong>location:</strong> Tempe, Arizona, USA</p>
+                    <h1>Muhammad Ibraheem</h1>
+                    <p class="lead">Robotics engineer working on control and robot learning: aerial manipulation, soft arms, and manipulation with vision-language-action models.</p>
+                    <p class="now">MS Robotics and Autonomous Systems, Arizona State University, graduating May 2027.</p>
                 </div>
             </section>
 
-            <section class="entry">
-                <h2>Education</h2>
-                <p class="desc">MS Robotics and Autonomous Systems, Arizona State University (2025 - 2027), GPA 4.00.</p>
-                <p class="desc">BS Mechanical Engineering, GIKI (2018 - 2023).</p>
-            </section>
+            <p class="now"><b>currently:</b> bench bring-up of the F450 aerial manipulator, and soft-arm experiments on the physical arm. Off the bench: running <a href="/about/#running">62 miles for the American Cancer Society</a> in January 2027, and the Mesa Marathon.</p>
 
-            <section class="entry">
-                <h2>Technical Focus</h2>
-                <p class="desc">Control and robotics: ROS/ROS2, LQR, PID, MPC, SLAM, reinforcement learning.</p>
-                <p class="desc">Programming: Python, C++, PyTorch, SQL, MATLAB, Git.</p>
-                <p class="desc">Tools: Isaac Sim, MuJoCo, SIMULINK, SOLIDWORKS, ANSYS, MSC Adams.</p>
-            </section>
+            <p class="cta">
+                <a class="primary" href="/resume.pdf">résumé (pdf)</a>
+                <a href="https://github.com/ibraheem-111" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://www.linkedin.com/in/muhammad-ibraheem-robotics/" target="_blank" rel="noopener noreferrer">linkedin</a>
+                <a href="mailto:mibrahe5@asu.edu">email</a>
+            </p>
 
-            <section class="entry" aria-labelledby="featured-projects-title">
-                <h2 id="featured-projects-title"><a href="/projects/">Projects</a></h2>
-                <div class="block"><span class="prompt">$</span>ls ./projects/ --sort=time | head -2</div>
-                <details class="project-details project-toggle">
-                    <summary>
-                        <span class="toggle-num">01</span>
-                        <span class="toggle-title">Aerial Manipulation for Leaf Sampling</span>
-                        <span class="toggle-meta">RAS 593, ASU</span>
-                    </summary>
-                    <ul class="list">
-                        <li>Whole-body MPC at 50 Hz with a 2.5 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
-                        <li>End-effector error of 7 mm under realistic conditions, against 27 mm for a tuned PID.</li>
-                        <li>Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</li>
-                    </ul>
-                    <p class="links">
-                        <a href="/projects/aerial-manipulation.html">case-study</a>
-                        <a href="/projects/">view-projects</a>
-                    </p>
-                </details>
-
-                <details class="project-details project-toggle">
-                    <summary>
-                        <span class="toggle-num">02</span>
-                        <span class="toggle-title">Soft Pneumatic Arm Control</span>
-                        <span class="toggle-meta">RAS 556, ASU</span>
-                    </summary>
-                    <ul class="list">
-                        <li>Identified a delay, lag and tip model of a 20-pouch soft arm from the signals the real arm has.</li>
-                        <li>An MPC that plans across the 0.5 s actuation delay tracks a 7 mm circle to 0.03 mm.</li>
-                        <li>Results are from simulation; experiments on the physical arm start in December 2026.</li>
-                    </ul>
-                    <p class="links">
-                        <a href="/projects/soft-pneumatic-arm.html">case-study</a>
-                        <a href="/projects/">view-projects</a>
-                    </p>
-                </details>
+            <section class="entry" aria-labelledby="highlights-title">
+                <h2 id="highlights-title">Highlights</h2>
+                <div class="block"><span class="prompt">$</span>ls ./projects --featured | head -3</div>
+                <div class="highlights">
+                    <a class="highlight" href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">
+                        <div class="tile-media">
+                            <img src="/projects/assets/thumbs/uam.jpg" alt="MPC-controlled quadrotor with arm in MuJoCo" width="240" height="180">
+                            <span class="tile-status tile-status-sim">simulation + bench bring-up</span>
+                        </div>
+                        <div class="highlight-body">
+                            <h3>Aerial Manipulation</h3>
+                            <p>A drone with a 3-DoF arm flown by one whole-body MPC. <b>7 mm</b> end-effector error, against 27 mm for a tuned PID.</p>
+                        </div>
+                    </a>
+                    <a class="highlight" href="/projects/soft-pneumatic-arm.html">
+                        <div class="tile-media">
+                            <img src="/projects/assets/thumbs/softarm.jpg" alt="Soft arm in MuJoCo next to its tip trace on a triangle path" width="240" height="180">
+                            <span class="tile-status tile-status-sim">simulation, hardware next</span>
+                        </div>
+                        <div class="highlight-body">
+                            <h3>Soft Pneumatic Arm</h3>
+                            <p>An MPC that plans across a 0.5 s actuation delay. <b>0.03 mm</b> error on a 7 mm circle.</p>
+                        </div>
+                    </a>
+                    <a class="highlight" href="https://ibraheem-111.github.io/eee598-aic/" target="_blank" rel="noopener noreferrer">
+                        <div class="tile-media">
+                            <img src="/projects/assets/thumbs/aic.jpg" alt="Simulated UR5e arm inserting a fiber-optic plug into a port" width="240" height="180">
+                            <span class="tile-status tile-status-hw">hardware + simulation</span>
+                        </div>
+                        <div class="highlight-body">
+                            <h3>VLA + RL for Cable Insertion</h3>
+                            <p>Fine-tuned vision-language-action models for plug insertion. <b>1052 of 3600</b> and the first full insertions with X-VLA.</p>
+                        </div>
+                    </a>
+                </div>
+                <p class="links">
+                    <a href="/projects/">all-projects</a>
+                    <a href="/research/">research</a>
+                    <a href="/about/">about-me</a>
+                </p>
             </section>
         </main>
 

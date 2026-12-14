@@ -27,15 +27,24 @@
     <div class="layout">
         <nav class="top-nav" aria-label="Main navigation">
             <a href="/">~/ibraheem</a>
-            <a href="/">bio</a>
-            <a href="/projects/" aria-current="page">projects</a>
-            <a href="/experience.html">experience</a>
-            <a href="/contact.html">contact</a>
+            <a href="/projects/">projects</a>
+            <a href="/research/">research</a>
+            <a href="/about/">about</a>
+            <a href="/resume.pdf">résumé</a>
+            <a href="mailto:mibrahe5@asu.edu">email</a>
         </nav>
 
         <main id="mainContent">
             <h1>Natural Language Controlled Pick and Place Robot</h1>
             <p class="lead">ROS2-based system that translates user language into executable pick-and-place actions.</p>
+
+            <dl class="summary-box" aria-label="Summary">
+                <dt>problem</dt><dd>Turn a typed instruction into pick-and-place moves on blocks of different colours and sizes.</dd>
+                <dt>my role</dt><dd>Built the ROS 2 orchestrator, the stereo perception and the retry loop.</dd>
+                <dt>result</dt><dd>Command-to-action execution on the real arm in lab task setups. See the demo video.</dd>
+                <dt>stack</dt><dd>ROS 2 actions, Python, stereo vision, gemini-robotics-1.5-er</dd>
+                <dt>status</dt><dd>Hardware.</dd>
+            </dl>
 
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 
