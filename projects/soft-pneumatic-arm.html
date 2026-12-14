@@ -37,16 +37,18 @@
             <h1>Soft Pneumatic Arm Control</h1>
             <p class="lead">A soft arm made of 20 air pouches that responds to a command half a second late. I identified a small model of it from the signals the real robot has, and built an MPC that plans across the delay. In simulation it tracks a 7 mm circle to 0.03 mm. Hardware experiments are next.</p>
 
+            <ul class="result-callout" aria-label="Key results (simulation)">
+                <li><b>0.03 mm</b><span>error on the scored 7 mm circle</span></li>
+                <li><b>0.12 mm</b><span>on the instructor's test, against 1.26 mm for the template PID</span></li>
+                <li><b>5 of 6</b><span>paths with lower error than the delay-aware SMC, tied on the 6th</span></li>
+            </ul>
+            <p class="callout-note">All three results are from the lab's calibrated simulator.</p>
+
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 
             <section class="entry">
                 <h2>Summary</h2>
                 <p class="meta">Oct 2026 - Present | RAS 556 project with Nikoletta Biri, Arizona State University | simulator from Prof. Wenlong Zhang's lab</p>
-                <ul class="chips" aria-label="Key results">
-                    <li><b>0.03 mm</b> error on the scored circle (simulation)</li>
-                    <li><b>0.12 mm</b> on the instructor's test, against <b>1.26 mm</b> for the template PID</li>
-                    <li>lower error than the delay-aware SMC on <b>5 of 6</b> paths, tied on the 6th</li>
-                </ul>
                 <p class="desc">The arm hangs from a mount: 4 columns of 5 pouches around a central core. Inflating one column bends the arm away from it. On the lab's calibrated simulator, a pressure command takes 0.5 s to arrive and then rises with a 0.6 s lag. A controller that reacts to the current tip position is always reacting to the past. The professor's PD baseline tracks at about 4 mm.</p>
             </section>
 

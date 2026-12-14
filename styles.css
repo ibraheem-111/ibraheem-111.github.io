@@ -4,10 +4,11 @@
     --panel: #f8f6ee;
     --text: #27343b;
     --muted: #5f6f78;
-    --link: #1a4f7a;
+    --link: #1b5e52;
     --border: #d8d2c2;
+    --grid: #e7e2d3;
     --heading: #202a2f;
-    --prompt: #2f9f68;
+    --prompt: #23774f;
     --host: #4b88b3;
     --command: #233740;
     --faint: #646c71;
@@ -23,6 +24,7 @@
         --muted: #97a59e;
         --link: #f2c14e;
         --border: #2b3632;
+        --grid: #151c1a;
         --heading: #e9efeb;
         --prompt: #3fd27b;
         --host: #6cb6ff;
@@ -642,5 +644,374 @@ main:has(#f-hw:checked) .tile:not([data-area~="hw"]) {
 
     .tile-play {
         display: none;
+    }
+}
+
+/* ---------- refinements (Dec 2026) ---------- */
+
+body {
+    font-size: 16px;
+    background-image: radial-gradient(var(--grid) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+.layout {
+    max-width: 960px;
+    padding: 0 24px 32px;
+}
+
+.top-nav {
+    padding: 14px 0 12px;
+    gap: 6px 22px;
+}
+
+.top-nav a:first-child {
+    color: var(--heading);
+    font-weight: 700;
+    margin-right: auto;
+}
+
+.top-nav a[aria-current="page"] {
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+h2 {
+    color: var(--heading);
+    font-size: 21px;
+}
+
+.entry > h2::before {
+    content: "## ";
+    color: var(--prompt);
+    font-weight: 400;
+}
+
+.entry {
+    margin: 0;
+    padding: 30px 0 32px;
+}
+
+.entry + .entry,
+.intro + .entry {
+    border-top: 1px dashed var(--border);
+    border-bottom: 0;
+}
+
+.entry > h2:first-child {
+    margin-top: 0;
+}
+
+/* intro */
+
+.intro {
+    padding: 40px 0 26px;
+}
+
+.kicker {
+    margin: 0 0 12px;
+    color: var(--prompt);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.intro h1 {
+    margin: 0 0 14px;
+    max-width: 22em;
+    font-size: 34px;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+}
+
+.intro .lead {
+    margin: 0;
+    max-width: 44em;
+    font-size: 16px;
+}
+
+/* key/value lists */
+
+.profile-entry {
+    gap: 24px;
+    align-items: center;
+}
+
+.profile-photo {
+    width: 144px;
+    height: 176px;
+    border-color: var(--border);
+    box-shadow: 6px 6px 0 var(--grid);
+}
+
+.kv {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.kv-wide {
+    grid-template-columns: 13em 1fr;
+}
+
+.kv dt {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.kv dt::after {
+    content: ":";
+}
+
+.kv dd {
+    margin: 0;
+}
+
+/* home project cards */
+
+.home-previews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 18px 0 10px;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.home-card .tile-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+}
+
+.home-card:hover .tile-media img {
+    transform: scale(1.04);
+}
+
+.home-card .tile-status {
+    font-size: 12px;
+}
+
+.card-meta {
+    margin: 12px 0 4px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+}
+
+.home-card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.home-card h3 a {
+    color: var(--heading);
+    text-decoration: none;
+}
+
+.home-card h3 a:hover,
+.home-card:hover h3 a {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.card-text {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.card-stat {
+    margin: auto 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card-stat b {
+    color: var(--prompt);
+}
+
+.links a::before {
+    content: "> ";
+    color: var(--prompt);
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 2px;
+}
+
+/* experience */
+
+.entry > .meta {
+    margin-bottom: 12px;
+}
+
+.list li {
+    margin-bottom: 8px;
+}
+
+footer {
+    margin-top: 0;
+    padding-top: 14px;
+}
+
+/* project chips: fewer, roomier */
+
+.chips {
+    gap: 8px;
+}
+
+.chips li {
+    padding: 3px 8px;
+}
+
+/* case-study key results */
+
+.result-callout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 22px 0 6px;
+    padding: 0;
+    list-style: none;
+    background: var(--border);
+    border: 1px solid var(--border);
+}
+
+.result-callout li {
+    padding: 14px 16px;
+    background: var(--panel);
+}
+
+.result-callout b {
+    display: block;
+    color: var(--prompt);
+    font-size: 26px;
+    line-height: 1.15;
+}
+
+.result-callout span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.callout-note {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.figure {
+    margin: 24px 0;
+}
+
+/* load-in */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+main > * {
+    animation: rise 0.5s ease-out both;
+}
+
+main > :nth-child(2) { animation-delay: 0.06s; }
+main > :nth-child(3) { animation-delay: 0.12s; }
+main > :nth-child(4) { animation-delay: 0.18s; }
+main > :nth-child(5) { animation-delay: 0.24s; }
+main > :nth-child(n+6) { animation-delay: 0.3s; }
+
+@media (max-width: 768px) {
+    .layout {
+        padding: 0 18px 28px;
+    }
+
+    .top-nav a:first-child {
+        flex-basis: 100%;
+    }
+
+    .intro {
+        padding: 28px 0 20px;
+    }
+
+    .intro h1 {
+        font-size: 26px;
+    }
+
+    .profile-entry {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .profile-photo {
+        width: 104px;
+        height: 128px;
+    }
+
+    .kv,
+    .kv-wide {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .kv dd {
+        margin-bottom: 8px;
+    }
+
+    .home-previews {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .home-card .tile-media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .result-callout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-card:hover .tile-media img {
+        transform: none;
+    }
+
+    main > * {
+        animation: none;
     }
 }

@@ -35,14 +35,14 @@
 
         <main id="mainContent">
             <h1>Autonomous Cave Exploration Drone (GNSS-Denied)</h1>
-            <p class="lead">Frontier-based autonomous mapping of a GNSS-denied cave with a PX4/Gazebo quadrotor — RGB-D SLAM, external-vision EKF2 fusion, and reactive lidar avoidance.</p>
+            <p class="lead">Frontier-based autonomous mapping of a GNSS-denied cave with a PX4/Gazebo quadrotor with RGB-D SLAM, external-vision EKF2 fusion and reactive lidar avoidance.</p>
 
             <div class="block"><span class="prompt">$</span>cat case-study.md</div>
 
             <section class="entry">
                 <h2>Summary</h2>
                 <p class="meta">Apr 2026 - May 2026 | Arizona State University</p>
-                <p class="desc">Built a full simulation stack for autonomous mapping of an unknown cave where GNSS and compass are unavailable. A PX4/Gazebo quadrotor with RGB-D sensing, 2D lidar, and a front spotlight estimates its own motion visually, explores toward map frontiers, avoids walls reactively, and returns home — all without a global position source.</p>
+                <p class="desc">Built a full simulation stack for autonomous mapping of an unknown cave where GNSS and compass are unavailable. A PX4/Gazebo quadrotor with RGB-D sensing, 2D lidar, and a front spotlight estimates its own motion visually, explores toward map frontiers, avoids walls reactively, and returns home, all without a global position source.</p>
             </section>
 
             <section class="entry">
@@ -82,7 +82,7 @@
                     <li>End-to-end GNSS-denied autonomous mapping working in simulation: PX4 SITL &harr; Gazebo &harr; ROS 2 &harr; RTAB-Map VIO &harr; EKF2 external-vision fusion &harr; frontier exploration.</li>
                     <li>~2,900 lines of original Python, anchored by a 2,400+ line offboard autonomy state machine.</li>
                     <li>Drafted an IEEE-format report covering the system architecture and the GNSS-denied estimator design.</li>
-                    <li>Honest scope: this is a course-project demonstration. Known limitations remain in local-planner robustness and obstacle avoidance — captured in a research roadmap toward a publishable contribution.</li>
+                    <li>Honest scope: this is a course-project demonstration. Known limitations remain in local-planner robustness and obstacle avoidance, captured in a research roadmap toward a publishable contribution.</li>
                 </ul>
                 <p class="links">
                     <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a>

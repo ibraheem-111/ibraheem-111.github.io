@@ -52,7 +52,7 @@
             </fieldset>
 
             <section class="project tile" data-area="aerial manipulation control" aria-labelledby="uam-title">
-                <a class="tile-media" href="/projects/aerial-manipulation.html" tabindex="-1" aria-hidden="true">
+                <a class="tile-media" href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                     <img src="/projects/assets/thumbs/uam.jpg" alt="MPC-controlled quadrotor with arm in MuJoCo" width="240" height="180" loading="lazy">
                     <video class="tile-preview" muted loop playsinline preload="none" data-src="/projects/assets/previews/uam.mp4"></video>
                     <span class="tile-status tile-status-sim">simulation + bench bring-up</span><span class="tile-play" aria-hidden="true">&#9654; preview</span>
@@ -63,10 +63,9 @@
                     <p class="tile-pitch">A drone with a 3-DoF arm that reaches and touches targets, flown by one whole-body MPC.</p>
                     <ul class="chips" aria-label="Key results">
                         <li><b>7 mm</b> end-effector error (tuned PID: 27 mm)</li>
-                        <li><b>50 Hz</b> MPC, 2.5 ms median solve</li>
-                        <li><b>2 to 4 N</b> held on contact</li>
+                        <li><b>6.6%</b> contact lost (plain MPC: 60%)</li>
                     </ul>
-                    <p class="tile-actions"><a href="/projects/aerial-manipulation.html">case-study</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a> <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a></p>
+                    <p class="tile-actions"><a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">report</a> <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a> <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/#results" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
                     <summary>
                         <span class="toggle-num">01</span>
@@ -76,15 +75,15 @@
                     <p class="desc">A quadrotor with a 3-DoF arm, controlled by a whole-body MPC in MuJoCo and through unmodified PX4. Results are from simulation; the real F450 with a Cube Black is in bench bring-up.</p>
                     <p class="tags">tech: MuJoCo, CasADi, ACADOS, MPC, PX4, ROS 2, uXRCE-DDS, Python</p>
                     <ul class="list">
-                        <li>Whole-body MPC at 50 Hz with a 2.5 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
+                        <li>Whole-body MPC at 50 Hz with a 2.6 ms median solve. The same MPC flies through PX4 SITL, sending thrust and body rates over ROS 2.</li>
                         <li>End-effector error of 7 mm under realistic conditions, against 27 mm for a tuned PID.</li>
-                        <li>Force-aware contact control holding 2 to 4 N on a board, losing contact 6.6% of the time against 60%.</li>
-                        <li>Trimmed PX4 firmware to fit the Cube Black's RAM and brought up the DDS link to ROS 2 on the bench.</li>
+                        <li>Force-aware contact control against a wall. In disturbed standalone runs it lost contact 6.6% of the time against 60% for plain MPC. Through PX4 it kept contact 99.9% of the time but averaged 3.40 N on a 4 N command.</li>
+                        <li>Trimmed PX4 firmware to fit the Cube Black's RAM and brought up the DDS link to ROS 2 on the bench. All four motors spun under transmitter control with the propellers removed.</li>
                     </ul>
                     <p class="links">
-                        <a href="/projects/aerial-manipulation.html">case-study</a>
+                        <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/" target="_blank" rel="noopener noreferrer">report</a>
                         <a href="https://github.com/ibraheem-111/aerial-manipulation-leaf-sampling" target="_blank" rel="noopener noreferrer">github</a>
-                        <a href="/projects/aerial-manipulation.html#controller-comparison">demo</a>
+                        <a href="https://ibraheem-111.github.io/aerial-manipulation-leaf-sampling/#results" target="_blank" rel="noopener noreferrer">demo</a>
                     </p>
                 </details>
                 </div>
@@ -103,7 +102,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>0.03 mm</b> error on a 7 mm circle</li>
                         <li><b>0.12 mm</b> vs 1.26 mm for the template PID</li>
-                        <li>beats delay-aware SMC on <b>5 of 6</b> paths</li>
                     </ul>
                     <p class="tile-actions"><a href="/projects/soft-pneumatic-arm.html">case-study</a> <a href="/projects/soft-pneumatic-arm.html#watch">demo</a> <a href="https://github.com/ibraheem-111/soft-pneumatic-arm-control" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
@@ -117,7 +115,7 @@
                     <ul class="list">
                         <li>Identified a delay, lag and tip model per segment using only tip position and pressure sensors, the signals the real arm has.</li>
                         <li>Built an MPC that predicts across the dead time, previews the reference 1 s ahead and estimates model offset.</li>
-                        <li>Benchmarked it against a delay-aware NDOSMC on 6 paths with weights tuned on a separate circle.</li>
+                        <li>Benchmarked it against a delay-aware NDOSMC on 6 paths with weights tuned on a separate circle: lower error on 5 of 6 paths, tied on the 6th.</li>
                         <li>Showed the delay prediction is essential: without it the MPC goes unstable.</li>
                     </ul>
                     <p class="links">
@@ -141,7 +139,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>1052</b> of 3600 and the first full insertions with X-VLA</li>
                         <li><b>731</b> demos, labels fixed</li>
-                        <li><b>1229</b> with RECAP, single run</li>
                     </ul>
                     <p class="tile-actions"><a href="https://ibraheem-111.github.io/eee598-aic/" target="_blank" rel="noopener noreferrer">project-site</a> <a href="https://github.com/ibraheem-111/eee598-aic" target="_blank" rel="noopener noreferrer">github</a> <a href="https://huggingface.co/collections/muhammad-ibraheem/eee-598-aic-cable-insertion-6ae27ff563a029e6bf17de66" target="_blank" rel="noopener noreferrer">models</a></p>
                 <details class="project-details project-toggle">
@@ -156,7 +153,7 @@
                         <li>ROS 2 policy client and GPU inference server for SmolVLA, ACT and X-VLA on the official scorer.</li>
                         <li>731 scripted demos (585 inserted). Trimming frozen, zero-action tails stopped the policy stalling short of the port.</li>
                         <li>Fine-tuning X-VLA with its vision encoder raised the 36-trial score from 722 to 1052 of 3600.</li>
-                        <li>Tested RECAP and DSRL on top of X-VLA with repeated, paired evaluation.</li>
+                        <li>Tested RECAP and DSRL on top of X-VLA with repeated, paired evaluation. RECAP reached 1229 in a single run.</li>
                     </ul>
                     <p class="links">
                         <a href="https://ibraheem-111.github.io/eee598-aic/" target="_blank" rel="noopener noreferrer">project-site</a>
@@ -179,7 +176,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li>GNSS-denied <b>EKF2</b> with visual odometry</li>
                         <li><b>RTAB-Map</b> RGB-D SLAM</li>
-                        <li><b>frontier</b> exploration + lidar avoidance</li>
                     </ul>
                     <p class="tile-actions"><a href="/projects/cave-exploration.html">case-study</a> <a href="https://github.com/ibraheem-111/energy-and-uncertainty-aware-active-exploration" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
@@ -212,12 +208,11 @@
                 </a>
                 <div class="tile-body">
                     <h2 id="quadruped-title">Quadruped RL with 2-DoF Spine</h2>
-                    <p class="meta">Feb 2026 - Present | Personal month-long challenge | Tempe, AZ</p>
-                    <p class="tile-pitch">A Unitree Go2 with an added 2-joint spine, trained with RL to turn tight hallway corners.</p>
+                    <p class="meta">Feb 2026 - Mar 2026 | Personal month-long challenge | Tempe, AZ</p>
+                    <p class="tile-pitch">A simulated Unitree Go2 with an added 2-joint spine, trained with RL to turn tight hallway corners.</p>
                     <ul class="chips" aria-label="Key results">
-                        <li><b>2-DoF spine</b> added to Go2</li>
+                        <li><b>2-DoF spine</b> added to the Go2 model</li>
                         <li><b>RL</b> policy in Isaac Sim</li>
-                        <li>IMU + joint + goal-pose observations</li>
                     </ul>
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/quadruped-spine-link" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
@@ -226,7 +221,7 @@
                         <span class="toggle-title">full details</span>
                         <span class="toggle-meta">expand</span>
                     </summary>
-                    <p class="desc">Modified a Unitree Go2 with a 2-joint spine and trained an RL policy for tight-corner navigation in narrow hallways. Designed observation/action spaces using IMU, joint states, and relative obstacle-goal pose. Training done in Isaac Sim with iterative dynamics constraints.</p>
+                    <p class="desc">Added a 2-joint spine to a simulated Unitree Go2 and trained an RL policy for tight-corner navigation in narrow hallways. Designed observation/action spaces using IMU, joint states, and relative obstacle-goal pose. Training done in Isaac Sim with iterative dynamics constraints.</p>
                     <p class="tags">tech: Reinforcement Learning, Isaac Sim, Python, Robot Dynamics, IMU</p>
                     <ul class="list">
                         <li>Trained a locomotion policy for a Unitree Go2 quadruped under challenging terrain conditions.</li>
@@ -249,13 +244,11 @@
                 </a>
                 <div class="tile-body">
                     <h2 id="nonlinear-title">Nonlinear Peer-Aware Cost Estimation</h2>
-                    <p class="meta">Aug 2025 - Ongoing | GHOST Lab, ASU</p>
+                    <p class="meta">Aug 2025 - Apr 2026 | GHOST Lab, ASU</p>
                     <p class="tile-pitch">A mobile robot that infers a human's intent and plans around them in real time.</p>
                     <ul class="chips" aria-label="Key results">
                         <li><b>MPC</b> on a nonlinear peer-aware cost</li>
-                        <li><b>EKF</b> on motion capture</li>
-                        <li><b>Bayesian</b> intent inference</li>
-                        <li>IJRR submission in progress</li>
+                        <li>manuscript in <b>peer review</b> at IJRR</li>
                     </ul>
                     <p class="tile-actions"><a href="https://github.com/YousefSoltanian/intent_comm_ros2_ws/tree/main/src" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">
@@ -265,7 +258,7 @@
                         <span class="toggle-meta">expand</span>
                     </summary>
                     <p class="desc">Mobile robot navigation using a nonlinear cost function with motion-capture calibration, EKF filtering, and model predictive control.</p>
-                    <p class="desc">IJRR manuscript submission is currently in progress for this project.</p>
+                    <p class="desc">The manuscript for this project is in peer review at IJRR.</p>
                     <p class="tags">tech: ROS, C++, Motion Capture, EKF, MPC</p>
                     <ul class="list">
                         <li>Programmed a mobile robot to move based on a nonlinear peer-aware cost function.</li>
@@ -296,7 +289,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>language</b> to pick/place actions</li>
                         <li><b>stereo</b> size, colour and depth</li>
-                        <li>retry + verification loop</li>
                     </ul>
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/ras545-final" target="_blank" rel="noopener noreferrer">github</a> <a href="https://youtu.be/O5aPdSGbs1w" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
@@ -334,7 +326,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>LQR</b> ported to Arduino</li>
                         <li><b>IIR</b> filtering of encoder noise</li>
-                        <li>cart-pole under <b>stochastic</b> disturbance</li>
                     </ul>
                     <p class="tile-actions"></p>
                 <details class="project-details project-toggle">
@@ -373,7 +364,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>OpenCLIP</b> VLM triggers the run</li>
                         <li><b>YOLO</b> + OpenCV maze extraction</li>
-                        <li><b>A*</b> path planning</li>
                     </ul>
                     <p class="tile-actions"><a href="https://www.linkedin.com/posts/muhammad-ibraheem-robotics_a-few-weeks-ago-i-programmed-this-robot-ugcPost-7403331270530965504-ETrW?utm_source=share&utm_medium=member_desktop&rcm=ACoAACSr9K8B1elJvjcX5cQr2xw1U8Rp2z8egsg" target="_blank" rel="noopener noreferrer">demo</a></p>
                 <details class="project-details project-toggle">
@@ -410,7 +400,6 @@
                     <ul class="chips" aria-label="Key results">
                         <li><b>3rd</b> of 25 teams</li>
                         <li><b>6-DoF</b> robot, CAD to control</li>
-                        <li>SolidWorks + MSC Adams + ROS</li>
                     </ul>
                     <p class="tile-actions"><a href="https://github.com/ibraheem-111/Design-and-Control-of-Throat-Swab-Sampling-Robot" target="_blank" rel="noopener noreferrer">github</a></p>
                 <details class="project-details project-toggle">

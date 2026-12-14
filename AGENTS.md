@@ -12,7 +12,8 @@ each page is the GoatCounter analytics tag. Pushing to `main` deploys.
 ## Layout
 
 ```
-index.html                 Bio (home): profile, education, technical focus, 2 newest projects
+index.html                 Bio (home): headline, profile, education, technical focus,
+                           3 newest projects as image cards, interests (running, GoFundMe)
 experience.html            Work and research experience
 contact.html               Email, GitHub, LinkedIn
 styles.css                 All styling for every page (light + dark mode)
@@ -22,7 +23,7 @@ robots.txt, sitemap.xml    SEO
 .nojekyll                  Serve files as-is (no Jekyll)
 projects/
   index.html               All projects, newest first, one card each
-  <slug>.html              Case studies (aerial-manipulation, soft-pneumatic-arm,
+  <slug>.html              Case studies (soft-pneumatic-arm,
                            cave-exploration,
                            nl-pick-and-place, nonlinear-peer-aware-cost-estimation,
                            quadruped-rl-2dof-spine)
@@ -62,11 +63,22 @@ a `.meta` line, and a `project-toggle` card. Ids: `uam`, `softarm`, `aic`, `cave
 `nonlinear`, `nlpp`, `lqr`, `maze`, `swab`. Cards are ordered newest first and numbered `01`, `02`, ...
 The `aic` card links to its team project site (`/eee598-aic/`, a separate repo);
 `projects/ai-for-industry-challenge.html` only redirects there.
+The `uam` card links to the project report (`/aerial-manipulation-leaf-sampling/`, built from
+`docs/` in that repo); `projects/aerial-manipulation.html` only redirects there. Its demo link is `#results`.
+
+### Project chips and case-study results
+
+Each project tile shows at most **two** `.chips` items; anything else goes in its
+"full details" list. A case study with measured results opens with
+`<ul class="result-callout">` (number in `<b>`, label in `<span>`) right after the lead,
+followed by a `.callout-note` saying whether the results are simulation or hardware.
 
 ### Home page projects block
 
-`index.html` shows `ls ./projects/ --sort=time | head -2`: the **two newest** projects,
-reusing text already on `projects/index.html`. Update it when a newer project is added.
+`index.html` shows `ls ./projects/ --sort=time | head -3`: the **three newest** projects as
+`<article class="home-card">` (thumbnail with status label, `NN / course` line, title, one-line
+summary, one `.card-stat` result), reusing text and thumbnails from `projects/index.html`.
+Update it when a newer project is added. Profile and skill rows use `<dl class="kv">`.
 
 ---
 
@@ -74,7 +86,7 @@ reusing text already on `projects/index.html`. Update it when a newer project is
 
 - Theme colours are CSS variables on `:root`: `--bg`, `--panel`, `--text`, `--muted`,
   `--link`, `--border`, `--heading`, `--prompt`, `--host`, `--command`, `--faint`,
-  `--figure-bg`. **Do not hard-code colours in rules**; add or reuse a variable.
+  `--figure-bg`, `--grid` (dot-grid background). **Do not hard-code colours in rules**; add or reuse a variable.
 - Dark mode is `@media (prefers-color-scheme: dark)` redefining the same variables for a
   terminal look (near-black background, green prompt, blue host, amber links). There is no
   manual toggle.
@@ -105,7 +117,7 @@ From Ibraheem's writing rules (`~/ibraheem_resume/CLAUDE.md`):
 2. Add a `<section class="project">` at the top of `projects/index.html` and renumber cards.
 3. Optional case study: `projects/<slug>.html` copied from an existing one, assets in
    `projects/assets/<slug>/`, set `og:image`/`twitter:image`, and add it to `sitemap.xml`.
-4. Update the two-project block on `index.html`.
+4. Update the three home cards on `index.html`.
 
 ### Add a page
 Copy the shell from an existing page, add a `top-nav` link on **every** page, add it to
@@ -133,6 +145,6 @@ Replace `ibraheem-coit-tower.jpeg` or update its `<img>` in `index.html` and the
 
 ## Guardrails
 
-- Keep project ids, case-study filenames and `#controller-comparison` stable; other pages link to them.
+- Keep project ids and case-study filenames stable, redirect pages included; other pages link to them.
 - Make small, reviewable edits. Avoid reformatting whole HTML files.
 - Don't add frameworks, build tooling or site JavaScript without being asked.
