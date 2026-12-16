@@ -12,7 +12,7 @@ each page is the GoatCounter analytics tag. Pushing to `main` deploys.
 ## Layout
 
 ```
-index.html                 Bio (home): headline, profile, education, technical focus,
+index.html                 Bio (home): headline, profile, education, skills,
                            3 newest projects as image cards, interests (running, GoFundMe)
 experience.html            Work and research experience
 contact.html               Email, GitHub, LinkedIn
